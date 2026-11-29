@@ -85,6 +85,12 @@ With no configuration file, start the firmware stream separately. With `--config
 
 Each recording contains `data.bin` and `index.jsonl`. The index records UTC start time, port settings, the optional configuration filename and SHA-256, monotonic read times, byte offsets, and completion status. A frame inherits the host timestamp of the read that completed it. Several frames can therefore share a timestamp. Use `--frame-period` when the configured output cadence is known. This spaces decoded frames uniformly and compresses any gaps due to dropped frames. A bare UART stream requires `--frame-period` because it has no host timing index.
 
+### Check a capture offline
+
+1. Run `hearthsense replay recordings/run01` and check the decoded frame count and any UART diagnostics. Keep `data.bin` and `index.jsonl` together for indexed replay.
+2. Save a snapshot with `hearthsense view recordings/run01 --save run01.png`. On Raspberry Pi OS without a desktop, run `MPLBACKEND=Agg hearthsense view recordings/run01 --save run01.png`.
+3. If the index is missing or incomplete, replay `data.bin` directly with `--frame-period` set to the configured output interval in seconds. Keep the original capture for troubleshooting.
+
 ### Protocol and processing assumptions
 
 - The decoder uses the 40-byte little-endian frame header and recognises TLVs 1010, 1011, 1012, 1020 and 1021. It bounds packet length, checks TLV boundaries and record sizes, accepts unpadded frames or 32-byte alignment padding, and reports recovery statistics. It records unknown TLV type IDs and skips their payloads. TLV headers are validated as bytes arrive, and a sync pattern within a structurally plausible frame cannot interrupt it. A plausible corrupted length can delay recovery until the size limit for that candidate is reached or replay reaches EOF. At EOF, replay reports truncated candidates and scans for any remaining complete frames. The documented header provides no checksum, so structural checks cannot detect every corrupted byte or resolve every ambiguous stream.
