@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from contextlib import closing
 from dataclasses import dataclass
 import json
+import logging
 from math import isfinite, sin
 from pathlib import Path
 
@@ -13,6 +14,9 @@ from .packets import (
     HEADER, HEIGHT, MAGIC, POINT, POINT_UNITS, PRESENCE, TARGET, TLV,
     Frame, TlvType,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,10 +36,13 @@ def _indexed_blocks(path: Path) -> Iterator[tuple[float, bytes]]:
             for line in index:
                 entry = json.loads(line)
                 if "status" in entry:
-                    if entry["status"] not in ("complete", "interrupted", "error"):
+                    status = entry["status"]
+                    if status not in ("complete", "interrupted", "error"):
                         raise ValueError("Invalid recording status")
                     if entry["bytes"] != raw.tell() or raw.read(1) or index.read(1):
                         raise ValueError("Recording size does not match its index")
+                    if status == "error":
+                        logger.warning("Capture %s ended with a recording error", path)
                     return
                 size, stamp = entry["size"], entry["elapsed_ns"]
                 if (
