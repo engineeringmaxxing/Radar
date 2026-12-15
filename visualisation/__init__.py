@@ -1,1 +1,1 @@
-"""Local HearthSense frame visualisation."""
+"""Local Radar station frame visualisation."""
