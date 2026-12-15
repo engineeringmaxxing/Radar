@@ -1,67 +1,72 @@
-# Radar station V0.2 — CAD integration package
+# Radar station CAD — design notes
 
-**Status: inspectable, editable, electronics-referenced prototype geometry — not a production or fit-tested enclosure.**
+This folder contains the CAD work for the radar enclosure, Raspberry Pi enclosure and a provisional mounting bracket. I wanted something I could actually inspect and adjust rather than jumping straight into printing a housing and hoping everything lined up.
 
-## Files
+**Current stage:** these are editable, exported design concepts. I haven't confirmed the fit against physical electronics, checked thermal performance or tested any mounting arrangement. The bracket in particular is **not suitable for overhead use** as it stands.
 
-- `Radar_Assembly_With_TI_RevC_Electronics.step` — radar enclosure + lid + **actual TI Rev C manufacturer electronics STEP**, correctly translated so PCB lies over the mounting standoffs. This is the main radar assembly deliverable.
-- The two-module concept assembly STEP — both modules side-by-side; Pi uses **PCB footprint-only proxy**, not actual Pi hardware. Detachable bracket displayed nearby, **not mounted**.
-- `Radar_Enclosure_Base.step/.stl`, `Radar_Open_Antenna_Lid.step/.stl` — radar printable concept parts.
-- `Pi5_Enclosure_Base.step/.stl`, `Pi5_Vented_Lid.step/.stl` — Pi printable concept parts.
-- `Pi5_Board_Reference_Only.step` — 85 × 56 × 1.6 mm *abstract board proxy* with Ø2.7 mm holes, 58 × 49 mm hole spacing. **No populated components.**
-- `Mount_Bracket_Concept.step/.stl` — unmounted flat plate with two Ø4.5 holes spaced 30 mm.
-- `TI_RevC_Manufacturer_Reference.step` — original provided TI third-party CAD, unmodified.
-- `build.py` — editable CadQuery/OCP parametric source to regenerate parts and STEP assemblies. Rebuild with `python build.py` after installing `cadquery`.
+## What's in this folder?
 
-## Dimensional decisions, mm
+- [CAD deliverables and previews](CAD_DELIVERABLES.md) — individual STEP/STL exports and a visual overview.
+- `RadarStation_Two_Module_V02_Concept_Assembly.step` — the two housings shown together. The Raspberry Pi board here is a **simple dimensional reference**, not a populated Pi 5 model.
+- `step/` and `stl/` — individual enclosure bases, lids, an unmounted bracket and the Pi reference board (STEP only).
+- `build.py` — CadQuery source used to generate the concept geometry.
+- [TI electronics-inclusive assembly notes](TI_ELECTRONICS_ASSEMBLY.md) — information about the **separate** TI populated-board STEP export. That large assembly is **not stored in this repository**.
+- [Mechanical review checklist](../MECHANICAL_VERIFICATION.md) and [wiring diagram](../wiring/Wiring_Diagram.svg) — what's still worth checking before a proper build.
 
-| Feature | Dimension / layout | Evidence |
+## The main dimensions
+
+All dimensions below are in **millimetres**. I've kept the source of each number alongside it, since there is a difference between a manufacturer dimension and something I've chosen for the first enclosure iteration.
+
+| Feature | Dimension / layout | Where it came from |
 | --- | --- | --- |
-| TI PCB | 55 × 68.4569 × 1.52 | Actual source STEP, solid 0 |
-| TI whole board assembly | 59.417 × 68.4569 × 9.3904 bounding box | Actual source STEP |
-| TI PCB mount hole diameter | Ø3.0 | 8 cylindrical inner faces in source STEP |
-| TI hole x positions in manufacturer CAD | x=3.000 and x=52.000 | Actual source STEP |
-| TI hole y positions in manufacturer CAD | y=8.624, 27.624, 35.719, 57.124 | Actual source STEP, rounded |
-| Four enclosure radar mounting posts | x=±24.5, y=-17.772 and y=30.728 | Translated manufacturer hole positions |
-| Radar base | 80.73 × 90 × 25; wall 2.5, floor 3 | Prototype design choice |
-| Radar post height above interior floor | 7.48, top z=10.48 | PCB underside target at z=10.48 |
-| Radar bottom-side maximum component extent | approx 4.77 below CAD z=0 | Actual TI assembly CAD |
-| Radar front aperture | 63 × 74 | Open antenna-facing placeholder; RF unvalidated |
-| Radar access notch | 28 × 14 at negative Y wall | Approximate; mating USB plug not verified |
-| Pi base | 105 × 80 × 40; wall 2.5, floor 3 | Prototype design choice |
-| Pi standoffs | x=±29, y=±24.5; 8 mm above floor | Official Raspberry Pi mechanical mounting pattern |
-| Pi mounting bores | Ø2.05 mm prototype pilot; M2.5 threaded fasteners proposed | **Printing process dependent** |
-| Pi access windows | Two open 50 × 15 side regions + 58 × 14 end access | Provisional universal openings, not individually registered to ports |
-| Pi ventilated lid | 2.5 thick, seven 62 × 3 slots | Prototype design choice |
+| TI PCB | 55 × 68.4569 × 1.52 | TI Rev C reference STEP |
+| TI populated board bounding box | 59.417 × 68.4569 × 9.3904 | TI reference STEP |
+| TI mounting holes | Ø3.0; x = 3 and 52; y = 8.624, 27.624, 35.719 and 57.124 | Observed geometry in reference STEP; y rounded |
+| Four radar enclosure posts | x = ±24.5; y = −17.772 and +30.728 | Selected and translated TI hole positions |
+| Radar base | 80.73 × 90 × 25; wall 2.5; floor 3 | First enclosure design |
+| Radar posts | 7.48 above internal floor; top z = 10.48 | Target PCB underside |
+| Radar antenna opening | 63 × 74 | Open-aperture concept, RF effects untested |
+| Radar cable opening | Approximately 28 × 14 on negative-Y wall | Provisional, plug not checked |
+| Pi base | 105 × 80 × 40; wall 2.5; floor 3 | First enclosure design |
+| Pi board proxy | 85 × 56 × 1.6; Ø2.7 holes on 58 × 49 pattern | Dimensional reference only |
+| Pi standoffs | x = ±29; y = ±24.5; height 8 | Pi mechanical hole pattern |
+| Pi mounting pilots | Ø2.05 | Prototype design, printing-dependent |
+| Pi access windows | Two 50 × 15 side openings and one 58 × 14 end opening | Generic cutouts, not aligned to actual connectors |
+| Pi lid | 2.5 thick; seven 62 × 3 ventilation slots | First enclosure design |
+| Bracket concept | 70 × 28 × 5; two Ø4.5 holes 30 apart | Unmounted concept, no structural checks |
 
-## Clearance rationale
+## How I positioned the radar board
 
-Manufacturer TI PCB occupies x=0…55, y=-7.832…60.625, z=-1.52…0, with electronic components extending z=-4.768…+4.622 mm. The enclosure positions the TI CAD by x=-27.5, y=-26.396215, z=+12. Therefore PCB underside sits at 10.48 mm (matching four posts); lowest modeled electronics at 7.23 mm leaves ~4.23 mm clearance over the 3-mm floor, **before accounting for tolerance, fastening hardware or cable bend radius**. Highest modeled board component at z=16.62, below the cover at z=25, with a clear/open antenna lid. The radar enclosure is not closed with a tested radome.
+The TI reference PCB occupies x = 0…55, y = −7.832…60.625 and z = −1.52…0 in its original CAD coordinates. The wider electronics model extends approximately from z = −4.768 to +4.622.
 
-## Fabrication warnings — read before printing
+To place it over the enclosure posts, the CAD source translates the imported board by **x = −27.5, y = −26.396215 and z = +12**. This puts the PCB underside at **z = 10.48**, right around the top of the mounting posts.
 
-1. **Unverified physical fit.** No physical board, wiring, cooler or screw hardware was available to fit-check; the 4 radar posts were placed using observed CAD hole axes, but their surrounding component clearances and installation technique must be manually inspected.
-2. The TI 3D reference models **the ODS Rev C board** supplied. Confirm it matches the precise physical board revision ordered.
-3. **Radar USB cutout is provisional** and may not align with the actual mating cable. The TI board has connectors on both sides; inspect before making a final print.
-4. **Pi side-access openings are intentionally generic** (not precisely aligned to HDMI, USB, Ethernet, and power). Verify physically before printing or applying environmental sealing.
-5. Pi 5 cooler is **not modelled**. The enclosure depth and ventilation are placeholders; no thermal testing has been conducted.
-6. Lid bores are Ø3.3 clearance and base corner pilot bores are Ø2.6; choose and trial appropriate screw type, heat-set insert, and 3D printer tolerances. **Do not assume suitable M3 threads have been formed.**
-7. The bracket is unmounted and unanalysed for overhead installation. **Do not ceiling-mount electronics over people without designing and testing secure brackets, retention and strain relief.**
-8. The Pi board reference is abstract and must not be passed off as a manufacturer component model. The source TI STEP is **manufacturer-owned geometry**, separate from original enclosure work.
-9. Cable power provision, cooling, radiation pattern clearance, and wall/ceiling safety remain unresolved. Not rated as a safety or emergency device.
+On paper, the lowest modelled component ends up at about z = 7.23, leaving **roughly 4.23 mm above the 3-mm floor**. The highest component is around z = 16.62, below the cover plane at z = 25. Those are **CAD-derived clearances**, though — fasteners, printing tolerance, real cable plugs and any mismatch between board revisions could change the picture. The antenna cover is intentionally open; I haven't designed or tested a radome.
 
-## Using FreeCAD
+## What could still cause problems?
 
-Open the STEP assembly using **File > Open**. Use Part workbench to inspect components, measure and perform booleans. STEP is editable solid geometry but does not carry the CadQuery feature history. Use the accompanying `build.py` for parameter edits and regenerate STEP, or save modified imported geometry as `.FCStd` from FreeCAD.
+The biggest concern is that an enclosure can look perfectly fine in CAD while being frustrating (or impossible) to assemble in practice.
 
-## Attribution & test status
+1. **Connectors:** the radar USB notch and Pi side openings are placeholders. I still need to check actual port positions, plugs and cable bend radii.
+2. **Cooling:** the Pi 5 active cooler isn't modelled in detail. The lid vents are a starting point, not proof that temperatures will be acceptable.
+3. **Fasteners:** the lid uses Ø3.3 clearance holes and the corner bosses have Ø2.6 pilot holes. These are not pre-formed threads; the appropriate screws or inserts and print tolerance need testing.
+4. **Radar visibility:** the antenna aperture and nearby enclosure edges need checking against the radar's field of view.
+5. **Mounting:** the bracket is **not attached** to the housings and has no load or retention assessment. It should not be installed above people.
+6. **Board versions:** the TI geometry refers to the **ODS Rev C** reference. The physical development board has to match that revision before relying on measurements.
 
-- TI electronics model: manufacturer reference from provided `SWRR165B` package.
-- Raspberry Pi mounting layout: Raspberry Pi 5 mechanical drawing (`RP-008347-DS-1`).
-- New shell geometry: AI-assisted parametric design, user-led project context and selected dimensions. **No physical fabrication, measurement, print test, power test, or thermal validation has been performed.**
+## Opening and rebuilding the CAD
 
-## GitHub integration note
+FreeCAD can open the STEP exports using **File → Open**. I can then inspect the imported solids, measure gaps and check potential interferences in the Part workbench. STEP geometry can be edited, but it doesn't retain CadQuery's original feature history.
 
-The CAD source is version-controlled in `hardware/cad/build.py`. To reproduce the individual concept STEP/STL files, install CadQuery in a Python environment and run the script from `hardware/cad/`. To reproduce the manufacturer-inclusive assembly, separately download the official TI SWRR165B reference STEP and place it beside `build.py` as `TI_RevC_Manufacturer_Reference.step` before rebuilding. Third-party vendor geometry is not original enclosure-design work.
+The editable source is `build.py`. With CadQuery and OCP installed, run:
 
-**Individual STEP/STL concept exports are committed on this branch.** The large manufacturer-electronics-inclusive STEP is delivered separately, not checked into GitHub. Inspect the generated geometry and test actual hardware before treating it as a fabrication-ready fit. Avoid treating the concept bracket and port cutouts as ready for overhead installation.
+```bash
+cd hardware/cad
+python build.py
+```
+
+The individual concept parts can be regenerated from this script. To regenerate the **populated TI assembly**, separately obtain the appropriate manufacturer STEP from TI's SWRR165B reference archive and place it beside the script as `TI_RevC_Manufacturer_Reference.step`. Respect TI's licensing terms. That reference file is not an original part of this enclosure design.
+
+## Where the design stands
+
+The concept parts are version-controlled, but **printing, plugging in the boards, testing heat, checking the bracket and taking real measurements are still outstanding**. I used AI assistance during the CAD and documentation work, so any later journal entries should clearly separate generated material from design reviews and experiments I personally carried out.
