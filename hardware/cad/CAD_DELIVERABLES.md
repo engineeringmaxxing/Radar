@@ -4,15 +4,9 @@ I've exported the enclosure pieces individually so they're easier to inspect, mo
 
 **One important distinction:** these are **CAD concepts**, not photographs or evidence of a completed physical build. I haven't yet verified the fit, electronics, cooling or mounting safety.
 
-## Previews
+## CAD geometry
 
-| Radar enclosure | Raspberry Pi enclosure |
-| --- | --- |
-| ![Exploded radar enclosure](../images/radar_exploded.png) | ![Exploded Raspberry Pi enclosure](../images/pi_exploded.png) |
-
-![Combined module preview](../images/two_module_preview.png)
-
-These images were rendered from exported meshes. They show the modelled geometry, not a real printed assembly.
+I've kept the detailed geometry in downloadable STEP and STL formats, rather than using additional illustrations here. The README contains one preview rendered from the radar enclosure STL; the source files below are the reference for dimensions and inspection.
 
 ## Downloadable geometry in this repository
 
