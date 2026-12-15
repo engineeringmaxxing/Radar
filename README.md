@@ -4,9 +4,9 @@ This is a 60 GHz radar station I'm building to investigate human movement withou
 
 I started looking into this because camera-based monitoring can be pretty invasive, especially in places where people expect privacy. Radar offers a different approach, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
 
-![Radar enclosure base and lid — rendered from exported STL geometry](hardware/images/radar_exploded.png)
+![Radar enclosure base and removable lid, clean CAD line projection](hardware/images/radar_enclosure_cad_vector.svg)
 
-*Radar enclosure concept, rendered from the exported CAD mesh rather than generated as an illustrative image. This is not a photograph or a verified physical assembly. The corresponding [STEP](hardware/cad/step/Radar_Enclosure_Base.step) and [STL](hardware/cad/stl/Radar_Enclosure_Base.stl) files are available for inspection.*
+*Vector projection produced from the enclosure's parametric CAD geometry with hidden-line removal; no generative imagery, text overlays or coarse STL triangulation. This is a CAD concept rather than a physically verified assembly. The [base STEP](hardware/cad/step/Radar_Enclosure_Base.step) and [lid STEP](hardware/cad/step/Radar_Open_Antenna_Lid.step) remain available for inspection.*
 
 ## Features
 
