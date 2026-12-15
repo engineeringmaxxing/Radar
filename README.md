@@ -1,9 +1,8 @@
-# mmWave Radar Station
+#  Radar
 
-This is a 60 GHz radar station I'm building to investigate human movement without relying on cameras or wearable devices. The idea is to use a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data, then process it locally on a Raspberry Pi 5. I'm particularly interested in whether the radar can tell everyday activities apart from movements that resemble a fall.
+Radar is a 60GHz radar station that investigates human movement through mmWave technology without relying on cameras or wearable devices. The idea is to utilise a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data - processing it locally on a Raspberry Pi 5. A majority of the work will come from developing machine learning algorithms that can accurately detect everyday activities apart from moments that resemble a fall.
 
-I started looking into this because camera-based monitoring can be pretty invasive, especially in places where people expect privacy. Radar offers a different approach, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
-
+I started looking into this issue because camera-based monitoring can be pretty invasive: think places like aged care facilities. Now think about the peace of mind this would offer to people living there. My idea is that radar offers a different approach from existing technologies and the potential has been tested before, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
 ![Radar enclosure base and removable lid, clean CAD line projection](hardware/images/radar_enclosure_cad_vector.svg)
 
 *Vector projection produced from the enclosure's parametric CAD geometry with hidden-line removal; no generative imagery, text overlays or coarse STL triangulation. This is a CAD concept rather than a physically verified assembly. The [base STEP](hardware/cad/step/Radar_Enclosure_Base.step) and [lid STEP](hardware/cad/step/Radar_Open_Antenna_Lid.step) remain available for inspection.*
