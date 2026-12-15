@@ -21,7 +21,7 @@ I've kept the detailed geometry in downloadable STEP and STL formats, rather tha
 
 The [combined concept assembly](RadarStation_Two_Module_V02_Concept_Assembly.step) contains both enclosure models, a **simplified Pi board footprint** and the unmounted bracket. It does **not** include a fully populated Raspberry Pi.
 
-The [parametric source](build.py) is provided so dimensions and clearances can be adjusted without starting from scratch. There's also a [wiring concept](../wiring/Wiring_Diagram.svg) and a [mechanical check plan](../MECHANICAL_VERIFICATION.md).
+The [parametric source](build.py) is provided so dimensions and clearances can be adjusted without starting from scratch. The [mechanical check plan](../MECHANICAL_VERIFICATION.md) covers the remaining fit, power and mounting checks. The radar-to-Pi data and power connections are still provisional and need checking against TI's documentation.
 
 ## What about the populated TI board?
 
