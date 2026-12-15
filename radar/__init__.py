@@ -1,1 +1,1 @@
-"""HearthSense UART protocol, acquisition and replay."""
+"""Radar station UART protocol, acquisition and replay."""
