@@ -1,4 +1,4 @@
-# HearthSense V0.2 CAD deliverables
+# Radar station V0.2 CAD deliverables
 
 **Status:** Generated and version-controlled concept CAD. **Not manufactured, fitted, electrically tested, thermally tested, or certified for overhead mounting.**
 
@@ -20,7 +20,7 @@
 - `step/Pi5_Vented_Lid.step` + `stl/Pi5_Vented_Lid.stl`
 - `step/Mount_Bracket_Concept.step` + `stl/Mount_Bracket_Concept.stl`
 - `step/Pi5_Board_Reference_Only.step` (simplified board geometry, **not populated Pi CAD**)
-- `HearthSense_Two_Module_V02_Concept_Assembly.step` (separate enclosures and Pi footprint proxy)
+- Two-module concept assembly STEP (separate enclosures and Pi footprint proxy; see this directory)
 - `build.py` (original parametric CadQuery source)
 - `../wiring/Wiring_Diagram.svg` (proposed data and power connections)
 - `../MECHANICAL_VERIFICATION.md` (CAD-review checklist and unresolved engineering work)
