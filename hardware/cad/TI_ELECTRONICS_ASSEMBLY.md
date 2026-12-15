@@ -6,7 +6,7 @@
 
 ## What exists
 
-A full STEP export named `HearthSense_Radar_TiBoard_Assembly_V02` was generated on 14 December 2026 by CadQuery / Open Cascade 7.9. The STEP header and product records identify the TI Rev C manufacturer reference as a member of the radar assembly. It contains the original vendor geometry as imported in `build.py` alongside the proposed radar enclosure and open-aperture lid.
+A populated radar assembly STEP export was generated on 14 December 2026 by CadQuery / Open Cascade 7.9. The STEP header and product records identify the TI Rev C manufacturer reference as a member of the radar assembly. It contains the original vendor geometry as imported in `build.py` alongside the proposed radar enclosure and open-aperture lid.
 
 The complete 73.6 MB STEP was supplied as a separate downloadable project deliverable, **not committed to this GitHub repository**. It may be regenerated with a locally obtained TI `TI_RevC_Manufacturer_Reference.step` placed next to `build.py`, then running `python build.py` with CadQuery and OCP installed. Consult the TI IWR6843ISK-ODS Rev C/SWRR165B design files for source geometry and observe vendor terms.
 
