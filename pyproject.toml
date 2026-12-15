@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hearthsense"
+name = "radar-station"
 version = "0.2.0"
 description = "Experimental UART radar acquisition and offline activity demonstrator"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = ["pyserial>=3.5", "matplotlib>=3.8"]
 test = ["pytest>=8"]
 
 [project.scripts]
-hearthsense = "radar.cli:main"
+radar-station = "radar.cli:main"
 
 [tool.setuptools]
 packages = ["radar", "processing", "visualisation"]
