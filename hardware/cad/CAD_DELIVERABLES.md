@@ -1,43 +1,46 @@
-# Radar station V0.2 CAD deliverables
+# CAD files and previews
 
-**Status:** Generated and version-controlled concept CAD. **Not manufactured, fitted, electrically tested, thermally tested, or certified for overhead mounting.**
+I've exported the enclosure pieces individually so they're easier to inspect, modify and eventually print. There is also a combined assembly for seeing how the two modules are positioned relative to one another.
 
-## CAD previews (rendered from exported STL geometry)
+**One important distinction:** these are **CAD concepts**, not photographs or evidence of a completed physical build. I haven't yet verified the fit, electronics, cooling or mounting safety.
 
-| Radar enclosure concept | Pi enclosure concept |
+## Previews
+
+| Radar enclosure | Raspberry Pi enclosure |
 | --- | --- |
-| ![Radar enclosure preview](../images/radar_exploded.png) | ![Pi enclosure preview](../images/pi_exploded.png) |
+| ![Exploded radar enclosure](../images/radar_exploded.png) | ![Exploded Raspberry Pi enclosure](../images/pi_exploded.png) |
 
-![Combined two-module concept](../images/two_module_preview.png)
+![Combined module preview](../images/two_module_preview.png)
 
-*These are computer-generated previews of the design meshes, not photographs of hardware or screenshots demonstrating physical verification.*
+These images were rendered from exported meshes. They show the modelled geometry, not a real printed assembly.
 
-## Deliverables
+## Downloadable geometry in this repository
 
-- `step/Radar_Enclosure_Base.step` + `stl/Radar_Enclosure_Base.stl`
-- `step/Radar_Open_Antenna_Lid.step` + `stl/Radar_Open_Antenna_Lid.stl`
-- `step/Pi5_Enclosure_Base.step` + `stl/Pi5_Enclosure_Base.stl`
-- `step/Pi5_Vented_Lid.step` + `stl/Pi5_Vented_Lid.stl`
-- `step/Mount_Bracket_Concept.step` + `stl/Mount_Bracket_Concept.stl`
-- `step/Pi5_Board_Reference_Only.step` (simplified board geometry, **not populated Pi CAD**)
-- Two-module concept assembly STEP (separate enclosures and Pi footprint proxy; see this directory)
-- `build.py` (original parametric CadQuery source)
-- `../wiring/Wiring_Diagram.svg` (proposed data and power connections)
-- `../MECHANICAL_VERIFICATION.md` (CAD-review checklist and unresolved engineering work)
+| Part | STEP | STL |
+| --- | --- | --- |
+| Radar enclosure base | [STEP](step/Radar_Enclosure_Base.step) | [STL](stl/Radar_Enclosure_Base.stl) |
+| Open antenna lid | [STEP](step/Radar_Open_Antenna_Lid.step) | [STL](stl/Radar_Open_Antenna_Lid.stl) |
+| Raspberry Pi enclosure base | [STEP](step/Pi5_Enclosure_Base.step) | [STL](stl/Pi5_Enclosure_Base.stl) |
+| Vented Raspberry Pi lid | [STEP](step/Pi5_Vented_Lid.step) | [STL](stl/Pi5_Vented_Lid.stl) |
+| Mounting bracket concept | [STEP](step/Mount_Bracket_Concept.step) | [STL](stl/Mount_Bracket_Concept.stl) |
+| Pi board dimensional reference | [STEP](step/Pi5_Board_Reference_Only.step) | — |
 
-**Separate populated electronics deliverable:** [`TI_ELECTRONICS_ASSEMBLY.md`](TI_ELECTRONICS_ASSEMBLY.md) now records the **73,599,244-byte** `Radar_Assembly_With_TI_RevC_Electronics.step` artifact (including its SHA-256 digest and verification limits). The STEP file is available separately from the project's conversation deliverables, **not checked into this GitHub branch**; the current in-repository two-module assembly is *not* populated with TI electronics. Obtain TI's vendor reference via the SWRR165B design archive subject to its terms, place it alongside `build.py` as `TI_RevC_Manufacturer_Reference.step`, and run `python build.py` to reproduce. Run `python verify_ti_assembly.py /path/to/Radar_Assembly_With_TI_RevC_Electronics.step` to verify the **specific archived output**; rebuilding it may change the checksum. No physical-fit or STEP round-trip validation is claimed.
+The [combined concept assembly](RadarStation_Two_Module_V02_Concept_Assembly.step) contains both enclosure models, a **simplified Pi board footprint** and the unmounted bracket. It does **not** include a fully populated Raspberry Pi.
 
-## How to use
+The [parametric source](build.py) is provided so dimensions and clearances can be adjusted without starting from scratch. There's also a [wiring concept](../wiring/Wiring_Diagram.svg) and a [mechanical check plan](../MECHANICAL_VERIFICATION.md).
 
-Open STEP files with FreeCAD or another STEP-compatible CAD program. Inspect geometry and physically verify all critical dimensions. For printed test pieces, use the matching STL files, then revise clearances using `build.py`. Verify the physical printed material, tolerance, fasteners, cables, board revision, and cooler before installing hardware.
+## What about the populated TI board?
 
-### What is still uncertain
+I also have a separate **73,599,244-byte STEP export** called `Radar_Assembly_With_TI_RevC_Electronics.step`. That export includes the TI Rev C manufacturer electronics reference alongside the proposed radar enclosure and open-aperture lid.
 
-- Radar USB port placement and mating-cable clearance.
-- Pi connector placement and active-cooler volume.
-- Fastener sizing, post clearances and mechanical retention.
-- Radar RF field-of-view effects from enclosure edges and nearby material.
-- Thermal management and any overhead mounting load case.
-- Actual radar EVM power source and USB/UART configuration.
+It's **not checked into this GitHub repository** because it is a much larger separate deliverable. I've documented the file size, SHA-256 fingerprint, reproduction process and verification limits in [TI electronics assembly notes](TI_ELECTRONICS_ASSEMBLY.md).
 
-AI assistance contributed to generating the geometry and documentation. The student's engineering journal should describe their actual design choices, review, fabrication and testing, not imply that CAD previews are physical experiments.
+To regenerate it, obtain the manufacturer reference from TI's SWRR165B archive (subject to TI's terms), save it beside `build.py` as `TI_RevC_Manufacturer_Reference.step`, and run the script with CadQuery/OCP installed. The integrity-check script targets the **previously generated export**, so a new export can legitimately have a different checksum.
+
+## Before making physical parts
+
+The next job is to open the models in a CAD viewer and check the PCB positions, connector access, fasteners and interference. After that, I'd print basic test pieces and check the actual electronics, cables and cooler.
+
+I still need to work through antenna clearance, thermal behaviour, radar power and mounting loads. In particular, the current bracket is just a **separate concept**, not a tested attachment for overhead installation.
+
+Some of the models and documentation were developed with AI assistance. I'll keep any actual measurements, failed prints, design changes and physical testing separate in the engineering journal.
