@@ -4,10 +4,9 @@ This is a 60 GHz radar station I'm building to investigate human movement withou
 
 I started looking into this because camera-based monitoring can be pretty invasive, especially in places where people expect privacy. Radar offers a different approach, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
 
-![Radar enclosure and lid concept](hardware/images/radar_exploded.png)
-![Raspberry Pi enclosure and lid concept](hardware/images/pi_exploded.png)
+![Radar enclosure base and lid — rendered from exported STL geometry](hardware/images/radar_exploded.png)
 
-*These are CAD renders, not photos of printed hardware.*
+*Radar enclosure concept, rendered from the exported CAD mesh rather than generated as an illustrative image. This is not a photograph or a verified physical assembly. The corresponding [STEP](hardware/cad/step/Radar_Enclosure_Base.step) and [STL](hardware/cad/stl/Radar_Enclosure_Base.stl) files are available for inspection.*
 
 ## Features
 
@@ -26,13 +25,11 @@ The station uses a TI radar board for sensing and a Raspberry Pi for processing.
 
 The electronics are intended to communicate over the radar's supported USB/UART interfaces. The exact power arrangement and hardware configuration still need to be checked against the TI development-board documentation.
 
-![Proposed hardware and wiring architecture](hardware/wiring/Wiring_Diagram.svg)
+The [proposed wiring diagram](hardware/wiring/Wiring_Diagram.svg) is available separately for anyone who wants to inspect the planned data and power connections.
 
 ### Enclosure CAD
 
 I designed separate enclosure concepts for the radar and Raspberry Pi. Both have removable lids and mounting posts, while the radar housing has an open antenna aperture and the Pi lid includes ventilation slots.
-
-![Two-module CAD preview](hardware/images/two_module_preview.png)
 
 The radar enclosure measures **80.73 × 90 × 25 mm**, with a **63 × 74 mm** antenna opening. The Pi enclosure measures **105 × 80 × 40 mm**. These dimensions are based on a combination of manufacturer references and my initial design choices.
 
