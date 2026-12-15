@@ -25,7 +25,7 @@
 - `../wiring/Wiring_Diagram.svg` (proposed data and power connections)
 - `../MECHANICAL_VERIFICATION.md` (CAD-review checklist and unresolved engineering work)
 
-**Not in this repository:** the 73.6 MB `Radar_Assembly_With_TI_RevC_Electronics.step` electronics-inclusive STEP and TI's 13.5 MB manufacturer reference STEP. Obtain the latter from TI's SWRR165B reference archive, subject to TI's terms, and rebuild the former by placing it beside `build.py` under the name `TI_RevC_Manufacturer_Reference.step`. The generated larger assembly is available separately in the conversation deliverables but has not been checked into GitHub. **Do not call the current repo assembly electronics-inclusive.**
+**Separate populated electronics deliverable:** [`TI_ELECTRONICS_ASSEMBLY.md`](TI_ELECTRONICS_ASSEMBLY.md) now records the **73,599,244-byte** `Radar_Assembly_With_TI_RevC_Electronics.step` artifact (including its SHA-256 digest and verification limits). The STEP file is available separately from the project's conversation deliverables, **not checked into this GitHub branch**; the current in-repository two-module assembly is *not* populated with TI electronics. Obtain TI's vendor reference via the SWRR165B design archive subject to its terms, place it alongside `build.py` as `TI_RevC_Manufacturer_Reference.step`, and run `python build.py` to reproduce. Run `python verify_ti_assembly.py /path/to/Radar_Assembly_With_TI_RevC_Electronics.step` to verify the **specific archived output**; rebuilding it may change the checksum. No physical-fit or STEP round-trip validation is claimed.
 
 ## How to use
 
