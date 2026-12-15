@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" role="img" aria-labelledby="title desc">
-<title id="title">HearthSense V0.1 proposed data and power connections</title>
+<title id="title">RadarStation V0.1 proposed data and power connections</title>
 <desc id="desc">TI IWR6843ISK-ODS radar USB UART data and control feeds Raspberry Pi 5. Raspberry Pi separately powered by official 27W supply. Radar power from USB only if verified as supported; otherwise independently powered or via powered hub. No pin-level wiring is claimed.</desc>
 <rect width="1300" height="760" fill="#f7fafc"/>
-<text x="62" y="77" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#102a43">HearthSense V0.1 — Wiring architecture</text>
+<text x="62" y="77" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#102a43">RadarStation V0.1 — Wiring architecture</text>
 <text x="62" y="118" font-family="Arial,sans-serif" font-size="19" fill="#526879">Proposed USB connection · verify TI EVM revision, firmware, and power before assembly</text>
 <rect x="55" y="180" width="470" height="250" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
 <text x="85" y="233" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#075985">TI IWR6843ISK-ODS</text>
