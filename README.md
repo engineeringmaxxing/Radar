@@ -1,18 +1,18 @@
 # mmWave Radar Station
 
-**This is a camera-free mmWave radar research prototype for observing indoor movement and investigating fall-like activity.**
+I'm building a camera-free radar station to explore how much we can learn about human movement without recording people on camera. The main question I'm trying to answer is whether radar measurements can distinguish ordinary activities from movements that resemble a fall.
 
-> **Status (November 2026):** offline Python prototype available. Hardware integration and experimental results are pending. This project is **not** a validated fall-detection or emergency response device.
+> **Where things stand (December 2026):** the offline Python prototype and CAD concepts are available, including a separate TI electronics-inclusive STEP export. Live hardware integration, physical fit checks and real-world performance testing are still to come. This is an experiment, **not a working emergency alert system**.
 
-## Project scope
+## Why I'm building this
 
-This repository documents the **standalone radar project** being developed for Hack Club Fabricate: an adjustable 60 GHz radar sensing station capable of collecting, visualising and analysing human-motion measurements in a controlled indoor environment.
+I've been interested in alternatives to camera-based monitoring, particularly in spaces where privacy matters. Radar seemed worth investigating because it can provide spatial and motion information without collecting ordinary video or audio. That doesn't automatically make it accurate, though — and that's what I want to test.
 
-The objective is to investigate whether radar point-cloud and tracked-object data can distinguish everyday movement from *fall-like events*, particularly near the floor and under different mounting conditions.
+For this Hack Club Fabricate project, the plan is to use a **60 GHz TI IWR6843ISK-ODS radar** with a **Raspberry Pi 5** to collect and inspect 3D point clouds and tracked-object information. I want to compare everyday activities with carefully controlled, fall-like movements and see what happens when the sensor is mounted differently. Movement near the floor, occlusion from furniture and false alarms are all important parts of the experiment.
 
 ## Bill of materials (Fabricate)
 
-**[Download the root-level BOM.csv](BOM.csv)** — itemised costs in USD, matching the latest radar-only Fabricate BOM shared for this project. Links point to the manufacturer or Australian retailers.
+The [BOM.csv](BOM.csv) contains the proposed parts and costs in USD. I've kept the individual prices here too, so the budget is easier to follow.
 
 | Part | Qty | Unit cost (USD) | Line total (USD) | Funding | Supplier |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -25,11 +25,9 @@ The objective is to investigate whether radar point-cloud and tracked-object dat
 | [Kingston Canvas Select Plus 64GB microSD card](https://www.umart.com.au/product/kingston-canvas-select-plus-64gb-100mb-s-microsd-card-with-adapter-sdcs3-64gb-89541) | 1 | $16.20 | $16.20 | Grant | Umart |
 | **Total** | | | **$500.00** | | |
 
-**Proposed grant-funded total: US$500.00.** The US$36.80 line is a provisional allowance for shipping, taxes and incidental order costs, **not an incurred expense**. Actual charges should be reconciled against receipts and the Fabricate BOM.
+The planned grant-funded total is **US$500.00**. The US$36.80 shipping/tax allowance is a placeholder, not money I've already spent; I'll need to reconcile it against actual receipts. The 3D-printed parts are intended to use existing equipment, and the microSD card is included for boot storage. USB data cables still need checking against what comes with the hardware. The table is a proposed budget, **not a list of purchases already made**.
 
-The 3D-printed mounting assembly and housings are original fabrication deliverables, made using existing resources. These are budgeted/proposed purchases, **not claims of completed fabrication or supplier stock availability**. Boot storage is included in the BOM through the Kingston 64GB microSD card. Check that necessary USB data cables are available or included with the ordered hardware.
-
-## Engineering objectives
+## What I want to investigate
 
 1. **Radar acquisition:** bring up the TI radar development board, inspect supported tracking demonstrations and capture timestamped point-cloud / track output.
 2. **Mechanical design:** model and fabricate a secure radar housing and adjustable mounting bracket, with cable strain relief and unobstructed radar aperture.
@@ -38,11 +36,11 @@ The 3D-printed mounting assembly and housings are original fabrication deliverab
 5. **Prototype classification:** explore interpretable radar-derived features and basic classification; distinguish fall-like events from confounding daily activities.
 6. **Evaluation:** report event recall, false-alarm frequency, latency, tracking dropouts and sensitivity to furniture and placement changes.
 
-Results will be reported only after experimental validation. Avoid leakage between overlapping windows from the same recording session when evaluating models.
+I don't want to claim detection performance based on synthetic examples. Once I have real data, I'll need to measure missed events, false alarms and response time. Any eventual model evaluation should also separate recording sessions properly — overlapping windows from the same session shouldn't end up on both sides of the train/test split.
 
 ## Radar processing software
 
-The V0.2 Python prototype captures UART data and provides offline replay, a 3D viewer and an **experimental fall-like activity demonstrator**. The board and Raspberry Pi integration are pending.
+Before getting to the physical setup, I worked on the software needed to capture the radar's UART stream, replay recorded frames and visualise tracks in 3D. There's also a basic rule-based demonstration for fall-like movement. **It currently runs on offline and synthetic data; that isn't the same as testing the actual sensor and Raspberry Pi together.**
 
 | Path | Role |
 | --- | --- |
@@ -55,7 +53,7 @@ The V0.2 Python prototype captures UART data and provides offline replay, a 3D v
 
 ### Install and run offline
 
-Use Python 3.11 or newer. These commands use PowerShell from the repository root. On Raspberry Pi OS, create the environment with `python3 -m venv .venv` and activate it with `source .venv/bin/activate`.
+Here's how to try the software without any radar hardware. Use **Python 3.11+**; the example below is for PowerShell in the repository root. On Raspberry Pi OS, use `python3 -m venv .venv` and `source .venv/bin/activate` instead.
 
 ```powershell
 py -3 -m venv .venv
@@ -67,11 +65,11 @@ python -m radar.cli view --synthetic
 python -m radar.cli view --synthetic --save radar-demo.png
 ```
 
-The window needs a Matplotlib GUI backend. For a headless machine, set `MPLBACKEND=Agg` in the environment and use `--save` to render the last frame. The offline suite passed on Windows with CPython 3.12. It uses generated UART frames, mocked serial I/O and headless rendering. The synthetic stream contains 60 frames and produces one demonstration event.
+The viewer needs a Matplotlib GUI backend. On a machine without a display, set `MPLBACKEND=Agg` and use `--save` instead. In the previously documented Windows/CPython 3.12 offline test, the suite passed using generated UART frames, mocked serial connections and headless rendering. The synthetic sequence contains 60 frames and triggers one demonstration event. **That result shouldn't be mistaken for a real fall-detection trial.**
 
 ### Capture and replay
 
-Use `python -m radar.cli ports` to identify the data and control interfaces. Substitute the port names and baud rates for the loaded firmware. The values below are examples. Use a new folder for each capture.
+For an eventual live capture, first run `python -m radar.cli ports` to see which serial interfaces are available. The ports and baud rates below are **examples**, not confirmed settings for my board. Each run should use its own folder.
 
 ```powershell
 python -m radar.cli record recordings/run01 --data-port COM7 --data-baud 921600 --duration 30
@@ -81,9 +79,9 @@ python -m radar.cli view recordings/run01
 python -m radar.cli replay recordings/run01/data.bin --frame-period 0.1
 ```
 
-With no configuration file, start the firmware stream separately. With `--config`, the recorder expects a TI `Done` acknowledgement for each command. Ctrl+C closes the serial connections and finalises the index. Stopping the host capture leaves the radar's firmware state as configured.
+A little detail that matters: without `--config`, the radar stream needs to be started separately. With `--config`, the recorder waits for TI's `Done` acknowledgement after each command. Ctrl+C closes the host serial connections and finishes writing the index; it doesn't reset the radar firmware.
 
-Each recording contains `data.bin` and `index.jsonl`. The index records UTC start time, port settings, the optional configuration filename and SHA-256, monotonic read times, byte offsets, and completion status. A frame inherits the host timestamp of the read that completed it. Several frames can therefore share a timestamp. Use `--frame-period` when the configured output cadence is known. This spaces decoded frames uniformly and compresses any gaps due to dropped frames. A bare UART stream requires `--frame-period` because it has no host timing index.
+A capture creates `data.bin` (raw UART bytes) and `index.jsonl` (the recording index). The index stores the UTC start time, port settings, any configuration filename and SHA-256, monotonic read times, offsets and completion status. Frame timing takes a little care: frames inherit the timestamp of the read that completed them, so several frames may share a host timestamp. `--frame-period` uses a known output cadence to space decoded frames evenly, although this **compresses gaps caused by dropped frames**. For a bare UART file without an index, that option is required.
 
 ### Check a capture offline
 
@@ -91,7 +89,7 @@ Each recording contains `data.bin` and `index.jsonl`. The index records UTC star
 2. Save a snapshot with `python -m radar.cli view recordings/run01 --save run01.png`. On Raspberry Pi OS without a desktop, run `MPLBACKEND=Agg python -m radar.cli view recordings/run01 --save run01.png`.
 3. If the index is missing or incomplete, replay `data.bin` directly with `--frame-period` set to the configured output interval in seconds. Keep the original capture for troubleshooting.
 
-### Protocol and processing assumptions
+### What the decoder assumes (and where it can go wrong)
 
 - The decoder uses the 40-byte little-endian frame header and recognises TLVs 1010, 1011, 1012, 1020 and 1021. It bounds packet length, checks TLV boundaries and record sizes, accepts unpadded frames or 32-byte alignment padding, and reports recovery statistics. It records unknown TLV type IDs and skips their payloads. TLV headers are validated as bytes arrive, and a sync pattern within a structurally plausible frame cannot interrupt it. A plausible corrupted length can delay recovery until the size limit for that candidate is reached or replay reaches EOF. At EOF, replay reports truncated candidates and scans for any remaining complete frames. The documented header provides no checksum, so structural checks cannot detect every corrupted byte or resolve every ambiguous stream.
 - The [TI UART Format Guide](https://dev.ti.com/tirex/explore/content/radar_toolbox_4_00_00_05/software_docs/Understanding_UART_Data_Output_Format.html) specifies payload-only TLV lengths, 12-byte height records with a 32-bit track ID, and unsigned range and SNR. The [TI Overhead 3D People Tracking Guide](https://dev.ti.com/tirex/explore/content/radar_toolbox_4_00_00_05/source/ti/examples/Industrial_and_Personal_Electronics/People_Tracking/Overhead_3D_People_Tracking/docs/overhead_3d_people_tracking_user_guide.html) describes some of these differently. The parser defaults follow the UART guide and agree with the TI Visualizer parser inspected in a public mirror. `--tlv-length inclusive` selects the documented header-inclusive length convention explicitly.
@@ -99,19 +97,19 @@ Each recording contains `data.bin` and `index.jsonl`. The index records UTC star
 - Recorded-data detection requires `--room-z` after verifying track position, speed and height share a room frame with the floor at Z=0 and +Z pointing up. The rules look for descent, a substantial drop, and sustained low position with little movement. Height helps when available. Missing tracks, duplicate or out-of-order timestamps, non-consecutive frame numbers and observation gaps reset continuity. Frame continuity is checked per subframe with unsigned 32-bit wraparound. Onset requires a minimum descent rate and a cumulative drop within a time window, so the drop threshold does not depend on frame rate. Post-event stillness checks both reported velocity and position-derived speed. Rule thresholds are demonstration values. A future Random Forest can use the `ActivityDetector` interface and the same feature stream.
 - Implementation and tests were developed with AI assistance. TI firmware, configuration files and Visualizer source are distributed separately under TI's terms.
 
-### Hardware integration milestones
+### What I'm doing next with the hardware
 
 1. Load an Overhead 3D People Tracking image and matching configuration from TI for the IWR6843ISK-ODS. Identify the UART interfaces, permissions and baud rates on the Raspberry Pi.
 2. Capture a short stream and compare frame counts, TLV layouts, track IDs, axes and height with the TI Visualizer. Measure packet loss and confirm whether capture timestamps are adequate for motion features.
 3. Verify the coordinate transform for the actual mounting height and tilt. Collect consented, labelled recordings for ordinary activities and carefully controlled fall-like movement. Assess false alarms, latency and missed events before considering a trained classifier.
 
-## CAD and hardware wiring (concept models)
+## CAD, enclosures and wiring
 
 - **[CAD export index and preview images](hardware/cad/CAD_DELIVERABLES.md):** individual enclosure/lid/bracket STEP and STL exports, parametric source and a two-module concept assembly.
 - **[Proposed wiring diagram](hardware/wiring/Wiring_Diagram.svg):** radar-to-Pi USB data path, Pi power and unresolved radar power requirements.
 - **[Mechanical review and assembly checklist](hardware/MECHANICAL_VERIFICATION.md):** geometry assumptions, inspection steps and outstanding fit, cooling, fastener, RF and mounting questions.
 
-The downloadable models are **unverified CAD prototypes**, not a record of manufactured or physically tested equipment. The current combined assembly uses a **simplified Raspberry Pi board reference**, not a populated Pi 5 model; TI's manufacturer-inclusive assembly is not checked into this repository. The standalone bracket is **not yet structurally connected to the enclosure** and must not be used for overhead mounting without additional engineering and testing. Some documentation and CAD were produced with AI assistance; this should be disclosed in the project journal.
+I've modelled the enclosure components and exported STEP/STL concepts so the geometry can be inspected rather than discussed purely in theory. The two-module STEP tracked in the repository uses a **simplified Pi board footprint**, while a larger TI electronics-inclusive assembly is documented [separately](hardware/cad/TI_ELECTRONICS_ASSEMBLY.md) and is **not committed here**. Neither counts as a physical fit test. The mounting bracket is still a separate concept and **must not be used overhead** without a properly designed and tested attachment. Some code, CAD and documentation were developed with AI assistance; the project journal should distinguish that work from my own design decisions and real testing.
 
 ## Software and references
 
@@ -121,7 +119,7 @@ The downloadable models are **unverified CAD prototypes**, not a record of manuf
 
 ## Safety and privacy
 
-This is experimental human-activity research, **not** clinical fall detection. Do not rely on its output for emergency assistance. Obtain participant consent, use safe controlled test procedures and avoid publishing identifiable recordings or personal data.
+I want to explore privacy-preserving sensing, but that only makes sense if the experiments respect people's privacy too. Any recordings should be consented, collected safely and handled without publishing identifiable data. The prototype is **not** a clinical fall detector and must never be relied upon for emergency assistance.
 
 ## License
 
