@@ -1,6 +1,6 @@
 # mmWave Radar Station
 
-**HearthSense is a camera-free mmWave radar research prototype for observing indoor movement and investigating fall-like activity.**
+**This is a camera-free mmWave radar research prototype for observing indoor movement and investigating fall-like activity.**
 
 > **Status (November 2026):** offline Python prototype available. Hardware integration and experimental results are pending. This project is **not** a validated fall-detection or emergency response device.
 
@@ -40,9 +40,9 @@ The 3D-printed mounting assembly and housings are original fabrication deliverab
 
 Results will be reported only after experimental validation. Avoid leakage between overlapping windows from the same recording session when evaluating models.
 
- ## HearthSense software
+## Radar processing software
 
-The HearthSense V0.2 Python prototype captures UART data and provides offline replay, a 3D viewer and an **experimental fall-like activity demonstrator**. The board and Raspberry Pi integration are pending.
+The V0.2 Python prototype captures UART data and provides offline replay, a 3D viewer and an **experimental fall-like activity demonstrator**. The board and Raspberry Pi integration are pending.
 
 | Path | Role |
 | --- | --- |
@@ -62,23 +62,23 @@ py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
 python -m pytest -q
-hearthsense replay --synthetic
-hearthsense view --synthetic
-hearthsense view --synthetic --save hearthsense-demo.png
+python -m radar.cli replay --synthetic
+python -m radar.cli view --synthetic
+python -m radar.cli view --synthetic --save radar-demo.png
 ```
 
 The window needs a Matplotlib GUI backend. For a headless machine, set `MPLBACKEND=Agg` in the environment and use `--save` to render the last frame. The offline suite passed on Windows with CPython 3.12. It uses generated UART frames, mocked serial I/O and headless rendering. The synthetic stream contains 60 frames and produces one demonstration event.
 
 ### Capture and replay
 
-Use `hearthsense ports` to identify the data and control interfaces. Substitute the port names and baud rates for the loaded firmware. The values below are examples. Use a new folder for each capture.
+Use `python -m radar.cli ports` to identify the data and control interfaces. Substitute the port names and baud rates for the loaded firmware. The values below are examples. Use a new folder for each capture.
 
 ```powershell
-hearthsense record recordings/run01 --data-port COM7 --data-baud 921600 --duration 30
-hearthsense record recordings/run02 --data-port COM7 --data-baud 921600 --control-port COM6 --control-baud 115200 --config ods.cfg
-hearthsense replay recordings/run01
-hearthsense view recordings/run01
-hearthsense replay recordings/run01/data.bin --frame-period 0.1
+python -m radar.cli record recordings/run01 --data-port COM7 --data-baud 921600 --duration 30
+python -m radar.cli record recordings/run02 --data-port COM7 --data-baud 921600 --control-port COM6 --control-baud 115200 --config ods.cfg
+python -m radar.cli replay recordings/run01
+python -m radar.cli view recordings/run01
+python -m radar.cli replay recordings/run01/data.bin --frame-period 0.1
 ```
 
 With no configuration file, start the firmware stream separately. With `--config`, the recorder expects a TI `Done` acknowledgement for each command. Ctrl+C closes the serial connections and finalises the index. Stopping the host capture leaves the radar's firmware state as configured.
@@ -87,8 +87,8 @@ Each recording contains `data.bin` and `index.jsonl`. The index records UTC star
 
 ### Check a capture offline
 
-1. Run `hearthsense replay recordings/run01` and check the decoded frame count and any UART diagnostics. Keep `data.bin` and `index.jsonl` together for indexed replay.
-2. Save a snapshot with `hearthsense view recordings/run01 --save run01.png`. On Raspberry Pi OS without a desktop, run `MPLBACKEND=Agg hearthsense view recordings/run01 --save run01.png`.
+1. Run `python -m radar.cli replay recordings/run01` and check the decoded frame count and any UART diagnostics. Keep `data.bin` and `index.jsonl` together for indexed replay.
+2. Save a snapshot with `python -m radar.cli view recordings/run01 --save run01.png`. On Raspberry Pi OS without a desktop, run `MPLBACKEND=Agg python -m radar.cli view recordings/run01 --save run01.png`.
 3. If the index is missing or incomplete, replay `data.bin` directly with `--frame-period` set to the configured output interval in seconds. Keep the original capture for troubleshooting.
 
 ### Protocol and processing assumptions
@@ -104,6 +104,14 @@ Each recording contains `data.bin` and `index.jsonl`. The index records UTC star
 1. Load an Overhead 3D People Tracking image and matching configuration from TI for the IWR6843ISK-ODS. Identify the UART interfaces, permissions and baud rates on the Raspberry Pi.
 2. Capture a short stream and compare frame counts, TLV layouts, track IDs, axes and height with the TI Visualizer. Measure packet loss and confirm whether capture timestamps are adequate for motion features.
 3. Verify the coordinate transform for the actual mounting height and tilt. Collect consented, labelled recordings for ordinary activities and carefully controlled fall-like movement. Assess false alarms, latency and missed events before considering a trained classifier.
+
+## CAD and hardware wiring (concept models)
+
+- **[CAD export index and preview images](hardware/cad/CAD_DELIVERABLES.md):** individual enclosure/lid/bracket STEP and STL exports, parametric source and a two-module concept assembly.
+- **[Proposed wiring diagram](hardware/wiring/Wiring_Diagram.svg):** radar-to-Pi USB data path, Pi power and unresolved radar power requirements.
+- **[Mechanical review and assembly checklist](hardware/MECHANICAL_VERIFICATION.md):** geometry assumptions, inspection steps and outstanding fit, cooling, fastener, RF and mounting questions.
+
+The downloadable models are **unverified CAD prototypes**, not a record of manufactured or physically tested equipment. The current combined assembly uses a **simplified Raspberry Pi board reference**, not a populated Pi 5 model; TI's manufacturer-inclusive assembly is not checked into this repository. The standalone bracket is **not yet structurally connected to the enclosure** and must not be used for overhead mounting without additional engineering and testing. Some documentation and CAD were produced with AI assistance; this should be disclosed in the project journal.
 
 ## Software and references
 

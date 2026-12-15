@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" role="img" aria-labelledby="title desc">
+<title id="title">HearthSense V0.1 proposed data and power connections</title>
+<desc id="desc">TI IWR6843ISK-ODS radar USB UART data and control feeds Raspberry Pi 5. Raspberry Pi separately powered by official 27W supply. Radar power from USB only if verified as supported; otherwise independently powered or via powered hub. No pin-level wiring is claimed.</desc>
+<rect width="1300" height="760" fill="#f7fafc"/>
+<text x="62" y="77" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#102a43">HearthSense V0.1 — Wiring architecture</text>
+<text x="62" y="118" font-family="Arial,sans-serif" font-size="19" fill="#526879">Proposed USB connection · verify TI EVM revision, firmware, and power before assembly</text>
+<rect x="55" y="180" width="470" height="250" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+<text x="85" y="233" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#075985">TI IWR6843ISK-ODS</text>
+<text x="85" y="276" font-size="23" font-family="Arial,sans-serif" fill="#075985">60 GHz mmWave radar EVM</text>
+<text x="85" y="322" font-size="20" font-family="Arial,sans-serif" fill="#334155">Onboard radar processing</text>
+<text x="85" y="356" font-size="20" font-family="Arial,sans-serif" fill="#334155">USB / virtual serial interface(s)</text>
+<text x="85" y="389" font-size="16" font-family="Arial,sans-serif" fill="#475569">Actual port enumeration: hardware test pending</text>
+<rect x="780" y="180" width="465" height="250" rx="20" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+<text x="810" y="233" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#166534">Raspberry Pi 5</text>
+<text x="810" y="276" font-size="23" font-family="Arial,sans-serif" fill="#166534">Python host application</text>
+<text x="810" y="322" font-size="20" font-family="Arial,sans-serif" fill="#334155">UART frame decoder</text>
+<text x="810" y="356" font-size="20" font-family="Arial,sans-serif" fill="#334155">Recording / replay / analysis</text>
+<text x="810" y="389" font-size="16" font-family="Arial,sans-serif" fill="#475569">USB host port; exact physical connector to verify</text>
+<path d="M525 300 H780" fill="none" stroke="#2563eb" stroke-width="8"/>
+<path d="M762 287 L780 300 L762 313" fill="none" stroke="#2563eb" stroke-width="7"/>
+<text x="652" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">USB cable</text>
+<text x="652" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#1d4ed8">Data + configuration UART</text>
+<rect x="835" y="505" width="352" height="100" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+<text x="1011" y="545" text-anchor="middle" font-size="23" font-family="Arial,sans-serif" font-weight="700" fill="#9a3412">Pi 5 PSU</text>
+<text x="1011" y="577" text-anchor="middle" font-size="18" font-family="Arial,sans-serif" fill="#9a3412">Official 27 W USB-C</text>
+<path d="M1010 505 V431" stroke="#ea580c" stroke-width="6" fill="none"/>
+<path d="M1000 446 L1010 431 L1020 446" stroke="#ea580c" stroke-width="5" fill="none"/>
+<rect x="72" y="504" width="597" height="112" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<text x="100" y="540" font-size="22" font-family="Arial,sans-serif" font-weight="700" fill="#92400e">Radar EVM power — MUST VERIFY</text>
+<text x="100" y="571" font-size="18" font-family="Arial,sans-serif" fill="#92400e">USB bus power only if EVM revision &amp; host budget allow.</text>
+<text x="100" y="598" font-size="18" font-family="Arial,sans-serif" fill="#92400e">Otherwise use TI-approved separate supply / powered hub.</text>
+<path d="M301 504 V433" stroke="#d97706" stroke-dasharray="10,7" stroke-width="5"/>
+<text x="65" y="675" font-family="Arial,sans-serif" font-size="17" fill="#475569">Not a pin-level schematic. Do not infer EVM USB or external supply requirements from this drawing.</text>
+<text x="65" y="707" font-family="Arial,sans-serif" font-size="17" fill="#475569">No functional, safety, or hardware validation has been performed. V0.1 proposal only.</text>
+</svg>

@@ -1,11 +1,11 @@
-# HearthSense V0.2 — CAD integration package
+# Radar station V0.2 — CAD integration package
 
 **Status: inspectable, editable, electronics-referenced prototype geometry — not a production or fit-tested enclosure.**
 
 ## Files
 
 - `Radar_Assembly_With_TI_RevC_Electronics.step` — radar enclosure + lid + **actual TI Rev C manufacturer electronics STEP**, correctly translated so PCB lies over the mounting standoffs. This is the main radar assembly deliverable.
-- `HearthSense_Two_Module_V02_Concept_Assembly.step` — both modules side-by-side; Pi uses **PCB footprint-only proxy**, not actual Pi hardware. Detachable bracket displayed nearby, **not mounted**.
+- The two-module concept assembly STEP — both modules side-by-side; Pi uses **PCB footprint-only proxy**, not actual Pi hardware. Detachable bracket displayed nearby, **not mounted**.
 - `Radar_Enclosure_Base.step/.stl`, `Radar_Open_Antenna_Lid.step/.stl` — radar printable concept parts.
 - `Pi5_Enclosure_Base.step/.stl`, `Pi5_Vented_Lid.step/.stl` — Pi printable concept parts.
 - `Pi5_Board_Reference_Only.step` — 85 × 56 × 1.6 mm *abstract board proxy* with Ø2.7 mm holes, 58 × 49 mm hole spacing. **No populated components.**
@@ -62,6 +62,6 @@ Open the STEP assembly using **File > Open**. Use Part workbench to inspect comp
 
 ## GitHub integration note
 
-The CAD source is version-controlled in `hardware/cad/build.py`. To reproduce the individual concept STEP/STL files, install CadQuery in a Python environment and run the script from `hardware/cad/`. To reproduce the manufacturer-inclusive assembly, separately download the official TI SWRR165B reference STEP and place it beside `build.py` as `TI_RevC_Manufacturer_Reference.step` before rebuilding. Third-party vendor geometry is not original HearthSense work.
+The CAD source is version-controlled in `hardware/cad/build.py`. To reproduce the individual concept STEP/STL files, install CadQuery in a Python environment and run the script from `hardware/cad/`. To reproduce the manufacturer-inclusive assembly, separately download the official TI SWRR165B reference STEP and place it beside `build.py` as `TI_RevC_Manufacturer_Reference.step` before rebuilding. Third-party vendor geometry is not original enclosure-design work.
 
-**Binary CAD assets in the companion ZIP have not yet been committed to this branch**; the source script alone is not a substitute for the STEP assembly required by Fabricate. Upload the generated STEP and STL assets after regenerating/validating them. Avoid treating the concept bracket and port cutouts as ready for overhead installation.
+**Individual STEP/STL concept exports are committed on this branch.** The large manufacturer-electronics-inclusive STEP is delivered separately, not checked into GitHub. Inspect the generated geometry and test actual hardware before treating it as a fabrication-ready fit. Avoid treating the concept bracket and port cutouts as ready for overhead installation.
