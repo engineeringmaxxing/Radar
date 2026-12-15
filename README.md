@@ -24,7 +24,7 @@ The station uses a TI radar board for sensing and a Raspberry Pi for processing.
 
 The electronics are intended to communicate over the radar's supported USB/UART interfaces. The exact power arrangement and hardware configuration still need to be checked against the TI development-board documentation.
 
-The [proposed wiring diagram](hardware/wiring/Wiring_Diagram.svg) is available separately for anyone who wants to inspect the planned data and power connections.
+The proposed connection is **radar USB/UART data to the Raspberry Pi 5**, with the Pi powered through its official USB-C supply. I haven't verified the radar board's power requirements or final wiring yet, so this is a design intention rather than a tested electrical connection.
 
 ### Enclosure CAD
 
