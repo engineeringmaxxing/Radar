@@ -1,4 +1,4 @@
-# HearthSense — mechanical verification and assembly status
+# Radar station — mechanical verification and assembly status
 
 **Engineering status (December 2026): CAD concept; no physical print, mounting, plug-fit, cooling or electrical testing completed.** This is an inspection plan, not a passed validation certificate.
 
@@ -24,7 +24,7 @@
 | Pi connectors | Generic open access windows, **not located against port centres** | Align actual USB-C, HDMI, USB-A, Ethernet, etc. from authoritative Pi model |
 | Screw bosses | Pilot holes, not modeled tapped threads | Verify fastener type, insertion force and printer tolerances |
 | Bracket | 70 × 28 × 5 mm unmounted plate, Ø4.5 mm holes at 30 mm spacing | Redesign bracket-to-enclosure attachment; load/fastener/retention evaluation |
-| Assembly | `HearthSense_Two_Module_V02_Concept_Assembly.step` is available | Inspect imported body positions and interferences in FreeCAD |
+| Assembly | The two-module concept assembly STEP is available | Inspect imported body positions and interferences in FreeCAD |
 
 ## What constitutes a meaningful CAD review
 
