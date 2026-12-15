@@ -11,7 +11,7 @@ This folder contains the CAD work for the radar enclosure, Raspberry Pi enclosur
 - `step/` and `stl/` — individual enclosure bases, lids, an unmounted bracket and the Pi reference board (STEP only).
 - `build.py` — CadQuery source used to generate the concept geometry.
 - [TI electronics-inclusive assembly notes](TI_ELECTRONICS_ASSEMBLY.md) — information about the **separate** TI populated-board STEP export. That large assembly is **not stored in this repository**.
-- [Mechanical review checklist](../MECHANICAL_VERIFICATION.md) and [wiring diagram](../wiring/Wiring_Diagram.svg) — what's still worth checking before a proper build.
+- [Mechanical review checklist](../MECHANICAL_VERIFICATION.md) — what still needs checking before a proper build, including power and cable connections.
 
 ## The main dimensions
 
