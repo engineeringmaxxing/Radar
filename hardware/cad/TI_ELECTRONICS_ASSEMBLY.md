@@ -1,21 +1,48 @@
-# TI Rev C populated radar electronics assembly
+# TI Rev C electronics-inclusive assembly
 
-**Artifact:** `Radar_Assembly_With_TI_RevC_Electronics.step`  
-**Size:** 73,599,244 bytes (approx. 70.2 MiB)  
-**SHA-256:** `ceb84f8f75b90a1d173ccd15512137e0ea8389c8f88389bd939697c15bc4957a`
+I wanted the radar enclosure model to include more than just a plain PCB outline, so I used TI's populated Rev C reference geometry when producing a separate assembly export. This makes it easier to inspect component locations alongside the enclosure rather than relying entirely on measurements from a drawing.
 
-## What exists
+## The exported file
 
-A populated radar assembly STEP export was generated on 14 December 2026 by CadQuery / Open Cascade 7.9. The STEP header and product records identify the TI Rev C manufacturer reference as a member of the radar assembly. It contains the original vendor geometry as imported in `build.py` alongside the proposed radar enclosure and open-aperture lid.
+| Detail | Value |
+| --- | --- |
+| Filename | `Radar_Assembly_With_TI_RevC_Electronics.step` |
+| Size | 73,599,244 bytes (about 70.2 MiB) |
+| SHA-256 | `ceb84f8f75b90a1d173ccd15512137e0ea8389c8f88389bd939697c15bc4957a` |
+| Export recorded | 14 December 2026 |
+| Tools | CadQuery / Open Cascade 7.9 |
 
-The complete 73.6 MB STEP was supplied as a separate downloadable project deliverable, **not committed to this GitHub repository**. It may be regenerated with a locally obtained TI `TI_RevC_Manufacturer_Reference.step` placed next to `build.py`, then running `python build.py` with CadQuery and OCP installed. Consult the TI IWR6843ISK-ODS Rev C/SWRR165B design files for source geometry and observe vendor terms.
+The STEP header and product records indicate that the TI Rev C manufacturer model is included alongside the proposed radar base and open-aperture lid.
 
-## Verification status
+**The 73.6 MB file is a separate downloadable deliverable, not part of this GitHub repository.** The STEP assembly stored here is the smaller *two-module concept* and still uses a simplified Pi reference board.
 
-- **Confirmed:** the exported file exists, has the indicated byte size and SHA-256 digest, has an ISO 10303-21 STEP header, and contains product records for the TI populated reference.
-- **Not confirmed:** successful fresh STEP import in FreeCAD, zero interference, correct PCB/connector clearance, antenna FOV, cooler or thermal suitability, print fit, electrical power, or safe overhead mounting.
-- **Important:** the enclosure and mounting features remain **provisional concept geometry**. The bracket is not a certified load path, and a reference STEP is not a validated as-built digital twin.
+## Recreating it
 
-Run `python hardware/cad/verify_ti_assembly.py /path/to/Radar_Assembly_With_TI_RevC_Electronics.step` for a lightweight integrity check. Open and inspect the STEP with a CAD application separately; the script is not an engineering certification.
+1. Obtain the correct TI IWR6843ISK-ODS Rev C geometry from the manufacturer's SWRR165B reference archive, observing any applicable vendor terms.
+2. Save the reference STEP in `hardware/cad/` as `TI_RevC_Manufacturer_Reference.step`.
+3. Install CadQuery and OCP in your Python environment.
+4. Run `python hardware/cad/build.py` from the repository root (or `python build.py` inside `hardware/cad/`).
 
-No fabricated test results or misleading dated experimental activity are represented by this entry.
+The script imports the TI geometry and places it into the enclosure using the translation described in the [CAD design notes](README.md). The manufacturer electronics model remains TI's work; the enclosure is a separate concept design.
+
+## How far has verification gone?
+
+I have a saved STEP export with the size and fingerprint listed above, and its STEP header and product entries were inspected. That's useful for checking the *file*, but it tells us very little about how well the physical parts will fit.
+
+The following still need checking:
+
+- Opening the full export in FreeCAD and checking that all solids import correctly.
+- Testing interference around standoffs, components, connectors and mounting hardware.
+- Checking real plug sizes, cable bend radii, antenna field of view and enclosure clearance.
+- Validating cooling, power connections and the physical board revision.
+- Designing and testing a secure mounting arrangement. **The current bracket is not suitable for overhead installation.**
+
+For the original exported artifact, a quick file-integrity check is available:
+
+```bash
+python hardware/cad/verify_ti_assembly.py /path/to/Radar_Assembly_With_TI_RevC_Electronics.step
+```
+
+This checks the expected size, checksum and a few STEP identifiers. **It does not check geometry or certify the assembly.** If I regenerate the model, the checksum may change even if the geometry is otherwise similar.
+
+This page records the CAD work completed so far. It isn't a claim that I've printed, assembled or tested the physical electronics.
