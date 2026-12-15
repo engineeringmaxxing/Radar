@@ -47,7 +47,7 @@ If the CAD inspection looks reasonable, my next move would be to print the enclo
 
 I'd check mounting-hole positions, screw fit, electrical separation, connector access and cable strain relief. Only then would it make sense to power the electronics according to the manufacturer instructions and test temperatures and live UART capture.
 
-The proposed [wiring diagram](wiring/Wiring_Diagram.svg) shows the intended data path, but radar power requirements and the final hardware connection still need verifying against the EVM documentation.
+The intended data connection is USB/UART between the TI radar board and Raspberry Pi 5, but the board's power requirements, compatible cable arrangement and actual wiring still need verifying against the EVM documentation. No complete or tested electrical schematic is included.
 
 **I would not mount this setup above anyone.** The bracket currently has no designed attachment to the enclosure or verified mechanical retention. That needs its own design and testing before an overhead installation could even be considered.
 
