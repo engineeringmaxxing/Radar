@@ -1,4 +1,4 @@
-"""Command-line interface for HearthSense capture, replay and viewing."""
+"""Command-line interface for RadarStation capture, replay and viewing."""
 
 import argparse
 from contextlib import closing
@@ -30,7 +30,7 @@ def _source_options(parser: argparse.ArgumentParser) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="hearthsense")
+    parser = argparse.ArgumentParser(prog="radar-station")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("ports", help="list available serial ports")
     record_parser = subcommands.add_parser("record", help="capture UART bytes")
@@ -101,7 +101,7 @@ def main() -> int:
         if args.command == "replay" and not count:
             raise ValueError("No valid frames found")
     except (OSError, ValueError) as exc:
-        print(f"hearthsense: {exc}", file=sys.stderr)
+        print(f"radar-station: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         return 130
