@@ -105,6 +105,14 @@ Each recording contains `data.bin` and `index.jsonl`. The index records UTC star
 2. Capture a short stream and compare frame counts, TLV layouts, track IDs, axes and height with the TI Visualizer. Measure packet loss and confirm whether capture timestamps are adequate for motion features.
 3. Verify the coordinate transform for the actual mounting height and tilt. Collect consented, labelled recordings for ordinary activities and carefully controlled fall-like movement. Assess false alarms, latency and missed events before considering a trained classifier.
 
+## CAD and hardware wiring (concept models)
+
+- **[CAD export index and preview images](hardware/cad/CAD_DELIVERABLES.md):** individual enclosure/lid/bracket STEP and STL exports, parametric source and a two-module concept assembly.
+- **[Proposed wiring diagram](hardware/wiring/Wiring_Diagram.svg):** radar-to-Pi USB data path, Pi power and unresolved radar power requirements.
+- **[Mechanical review and assembly checklist](hardware/MECHANICAL_VERIFICATION.md):** geometry assumptions, inspection steps and outstanding fit, cooling, fastener, RF and mounting questions.
+
+The downloadable models are **unverified CAD prototypes**, not a record of manufactured or physically tested equipment. The current combined assembly uses a **simplified Raspberry Pi board reference**, not a populated Pi 5 model; TI's manufacturer-inclusive assembly is not checked into this repository. The standalone bracket is **not yet structurally connected to the enclosure** and must not be used for overhead mounting without additional engineering and testing. Some documentation and CAD were produced with AI assistance; this should be disclosed in the project journal.
+
 ## Software and references
 
 - [TI IWR6843ISK-ODS](https://www.ti.com/tool/IWR6843ISK-ODS)
