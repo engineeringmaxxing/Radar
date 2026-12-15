@@ -1,4 +1,4 @@
-"""HearthSense CAD V0.2: user-editable parametric CadQuery source.
+"""RadarStation CAD V0.2: user-editable parametric CadQuery source.
 Dimensions mm. TI STEP origin geometry inspected; electronics physical fit is NOT hardware validated.
 Run: python build.py  (requires cadquery + OCP)
 """
@@ -87,7 +87,7 @@ for name,obj in parts.items():
     print(name,'volume',round(obj.val().Volume(),1))
 
 # Lightweight assembly; components are independent shells, not merged.
-ass=cq.Assembly(name='HearthSense_Two_Module_V02')
+ass=cq.Assembly(name='RadarStation_Two_Module_V02')
 for name,obj,shift,color in [
     ('Radar_Base',radar,(0,0,0),cq.Color(.15,.35,.44)),
     ('Radar_Aperture_Lid',radar_lid,(0,0,0),cq.Color(.55,.7,.75)),
@@ -96,7 +96,7 @@ for name,obj,shift,color in [
     ('Pi_Board_Dimensional_Proxy',pi_ref,(145,0,0),cq.Color(.15,.5,.3)),
     ('Bracket_UNMOUNTED',bracket,(0,0,-20),cq.Color(.5,.5,.5))]:
     ass.add(obj,name=name,loc=cq.Location(cq.Vector(*shift)),color=color)
-ass.save(str(D/'HearthSense_Two_Module_V02_Concept_Assembly.step'))
+ass.save(str(D/'RadarStation_Two_Module_V02_Concept_Assembly.step'))
 
 # Integrated TI reference assembly: original 1391-body manufacturer CAD imported with correct board origin
 # Compounds may produce a larger STEP; software may take time to display all electronics details.
@@ -106,7 +106,7 @@ if TI.exists():
     assert reader.ReadFile(str(TI))==IFSelect_RetDone
     reader.TransferRoots()
     ti_shape=cq.Shape.cast(reader.OneShape())
-    radarass=cq.Assembly(name='HearthSense_Radar_TiBoard_Assembly_V02')
+    radarass=cq.Assembly(name='RadarStation_Radar_TiBoard_Assembly_V02')
     radarass.add(radar,name='Original_Radar_Base',color=cq.Color(.13,.3,.4))
     radarass.add(radar_lid,name='Original_Open_Aperture_Lid',color=cq.Color(.5,.7,.75))
     radarass.add(ti_shape,name='TI_RevC_Board_Manufacturer_Reference',loc=cq.Location(cq.Vector(TI_XSHIFT,TI_YSHIFT,TI_ZSHIFT)),color=cq.Color(.2,.55,.3))
