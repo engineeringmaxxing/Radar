@@ -17,11 +17,7 @@ The software already supports offline testing with synthetic data. **Live radar 
 
 ## Hardware Design
 
-The station uses a TI radar board for sensing and a Raspberry Pi for processing. I'm working towards a setup where the radar can be positioned consistently for different indoor experiments, rather than having to improvise a new mounting arrangement each time.
-
-The electronics are intended to communicate over the radar's supported USB/UART interfaces. The exact power arrangement and hardware configuration still need to be checked against the TI development-board documentation.
-
-The proposed connection is **radar USB/UART data to the Raspberry Pi 5**, with the Pi powered through its official USB-C supply. I haven't verified the radar board's power requirements or final wiring yet, so this is a design intention rather than a tested electrical connection.
+The station uses a TI radar board for sensing and a Raspberry Pi for processing. I'm working towards a setup where the radar can be positioned consistently for different indoor experiments, rather than having to improvise a new mounting arrangement each time. The electronics are intended to communicate over the radar's supported USB/UART interfaces. =
 
 ### Enclosure CAD
 
