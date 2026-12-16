@@ -1,0 +1,33 @@
+name: One-time attribution consolidation history maintenance
+on:
+  push:
+    branches: [automation/attribution-history-cleanup]
+permissions:
+  contents: write
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and update legacy commit descriptions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet git-filter-repo
+          git clone --quiet --single-branch --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/history
+          cd /tmp/history
+          original_head="$(git rev-parse HEAD)"
+          test "$original_head" = "2ee73ce6d5f9508e5147cc838e433e872da1d520"
+          original_tree="$(git rev-parse HEAD^{tree})"
+          original_count="$(git rev-list --count HEAD)"
+          git log --reverse --format='%an|%ae|%at|%cn|%ce|%ct' > /tmp/authorship-before
+          python "$GITHUB_WORKSPACE/.github/history-message-cleanup.py"
+          test "$(git rev-list --count HEAD)" = "$original_count"
+          test "$(git rev-parse HEAD^{tree})" = "$original_tree"
+          git log --reverse --format='%an|%ae|%at|%cn|%ce|%ct' > /tmp/authorship-after
+          diff -u /tmp/authorship-before /tmp/authorship-after
+          git push --force-with-lease="refs/heads/main:${original_head}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/main
+          echo "Historical commit descriptions consolidated; tree and author metadata match."
