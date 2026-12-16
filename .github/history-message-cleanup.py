@@ -5,7 +5,7 @@ import subprocess
 titles = {
     b"reference: archive AI-generated enclosure STEP examples separately": b"Archive enclosure STEP reference examples",
     b"chore: remove AI-assisted unverified wiring diagram": b"Remove unverified wiring diagram",
-    b"Update README ": b"Update README",
+    b"Update README": b"Update README",
 }
 subjects = subprocess.check_output(["git", "log", "--format=%s", "HEAD"]).splitlines()
 matched = sum(sum(subj == key for key in titles) for subj in subjects)
@@ -15,9 +15,9 @@ if matched != 3:
 cb = (
     "titles = " + repr(titles) + "\n"
     + "subject, newline, body = message.partition(b'\\n')\n"
-    + "if subject == b'Update README ':\n"
+    + "if subject.rstrip() == b'Update README':\n"
     + "    return b'Update README\\n\\nClarify project context and limitations.\\n'\n"
-    + "return titles.get(subject, subject) + newline + body"
+    + "return titles.get(subject.rstrip(), subject) + newline + body"
 )
 subprocess.run(["git", "filter-repo", "--force", "--message-callback", cb], check=True)
 after = subprocess.check_output(["git", "log", "--format=%B", "HEAD"])
