@@ -104,15 +104,14 @@ The remaining work is mainly about moving from CAD and offline software into a r
 
 Once the hardware is working, I'll compare mounting positions and record everyday activities alongside safely controlled fall-like movements. The important measurements will be missed events, false alarms, tracking dropouts and response time — not just whether a synthetic demonstration triggers.
 
-I'll document progress, issues and actual test results in the [engineering journal](JOURNAL.md). **No physical fit test, thermal test or overhead mounting assessment has been completed yet.**
-
 ## Credits and References
 
 The radar reference models and device documentation are from [Texas Instruments](https://www.ti.com/tool/IWR6843ISK-ODS), and Raspberry Pi dimensions and setup guidance come from [Raspberry Pi](https://www.raspberrypi.com/documentation/).
 
 ### AI USAGE
 
-AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. TI reference geometry remains TI's work.
+AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. 
 
 
+TI reference geometry remains TI's work.
 The project is exploratory research, **not a medically validated fall detector**. Any experiments with people should be consented and carried out safely, and the output should never be relied on for emergency assistance.
