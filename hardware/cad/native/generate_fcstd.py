@@ -2,9 +2,21 @@
 Run inside a Python environment containing FreeCAD and Part.
 Output documents are provisional, not mechanically validated.
 """
-import FreeCAD as App
-import Part
+import sys
+import os
 from pathlib import Path
+# Conda packages frequently install FreeCAD.so outside site-packages.
+try:
+    import FreeCAD as App
+except ModuleNotFoundError:
+    from glob import glob
+    root=os.environ.get("CONDA_PREFIX",sys.prefix)
+    candidates=glob(str(Path(root)/"**"/"FreeCAD.so"),recursive=True)
+    if not candidates:
+        raise RuntimeError("FreeCAD.so not found in active environment: "+root)
+    sys.path.insert(0,str(Path(candidates[0]).parent))
+    import FreeCAD as App
+import Part
 OUT = Path(__file__).resolve().parent
 
 def box(doc, name, dims, xyz):
