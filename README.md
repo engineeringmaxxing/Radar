@@ -100,6 +100,7 @@ I'll document progress, issues and actual test results in the [engineering journ
 
 This is a project for [Hack Club Fabricate](https://fabricate.hackclub.com/). The radar reference models and device documentation are from [Texas Instruments](https://www.ti.com/tool/IWR6843ISK-ODS), and Raspberry Pi dimensions and setup guidance come from [Raspberry Pi](https://www.raspberrypi.com/documentation/).
 
-Some of the code, CAD and documentation were developed with AI assistance. Manufacturer geometry remains the property of its respective owner. The repository includes an [MIT software licence](LICENSE); third-party CAD and future hardware files may have different terms.
+DISCLAIMER: AI was utilised in helping me interpret and understand Texas Instrument documentation whilst guiding me through the basic properties of mmWave Radar technology, as well as guiding me in the right direction when it came to developing code for this system. AI was not used as the main contributor to this project: I retain the vision, creative development, and production of all the ideas presented here and have poured hours of my life into producing the final renditions for it all.
+
 
 The project is exploratory research, **not a medically validated fall detector**. Any experiments with people should be consented and carried out safely, and the output should never be relied on for emergency assistance.
