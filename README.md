@@ -3,7 +3,6 @@
 Radar is a 60GHz radar station that investigates human movement through mmWave technology without relying on cameras or wearable devices. The idea is to utilise a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data and then processing it locally on a Raspberry Pi 5. A majority of the work will come from developing machine learning algorithms that can accurately detect everyday activities apart from moments that resemble a fall.
 
 I started looking into this issue because camera-based monitoring can be pretty invasive: think places like aged care facilities. Now think about the peace of mind this would offer to people living there. My idea is that radar offers a different approach from existing technologies and the potential has been tested before, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
-The enclosure CAD can be inspected in the [radar enclosure assembly](hardware/cad/assemblies/Radar_Enclosure_AP214.step), [Raspberry Pi 5 enclosure assembly](hardware/cad/assemblies/Raspberry_Pi_5_Enclosure_AP214.step) and [combined concept assembly](hardware/cad/RadarStation_Two_Module_V02_Concept_Assembly.step). These are unverified reference designs, not evidence of a physical build.
 
 ## Features
 
