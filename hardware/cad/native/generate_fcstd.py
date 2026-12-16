@@ -17,6 +17,8 @@ except ModuleNotFoundError:
     sys.path.insert(0,str(pathlib.Path(candidates[0]).parent))
     import FreeCAD as App
 import Part
+# Reimport after FreeCAD/Part initialise their Python bindings.
+import pathlib
 OUT = pathlib.Path(__file__).resolve().parent
 
 def box(doc, name, dims, xyz):
