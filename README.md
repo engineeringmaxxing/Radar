@@ -3,7 +3,7 @@
 Radar is a 60GHz radar station that investigates human movement through mmWave technology without relying on cameras or wearable devices. The idea is to utilise a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data and then processing it locally on a Raspberry Pi 5. A majority of the work will come from developing machine learning algorithms that can accurately detect everyday activities apart from moments that resemble a fall.
 
 I started looking into this issue because camera-based monitoring can be pretty invasive: think places like aged care facilities. Now think about the peace of mind this would offer to people living there. My idea is that radar offers a different approach from existing technologies and the potential has been tested before, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
-The enclosure CAD can be inspected directly using the [radar base STEP](hardware/cad/step/Radar_Enclosure_Base.step), [lid STEP](hardware/cad/step/Radar_Open_Antenna_Lid.step) and [combined concept assembly](hardware/cad/RadarStation_Two_Module_V02_Concept_Assembly.step). These are unverified reference designs, not evidence of a physical build.
+The enclosure CAD can be inspected in the [radar enclosure assembly](hardware/cad/assemblies/Radar_Enclosure_AP214.step), [Raspberry Pi 5 enclosure assembly](hardware/cad/assemblies/Raspberry_Pi_5_Enclosure_AP214.step) and [combined concept assembly](hardware/cad/RadarStation_Two_Module_V02_Concept_Assembly.step). These are unverified reference designs, not evidence of a physical build.
 
 ## Features
 
@@ -12,7 +12,7 @@ The enclosure CAD can be inspected directly using the [radar base STEP](hardware
 - **Radar data tools:** Python code for UART acquisition, decoding, recording and offline replay.
 - **Visualisation:** a 3D viewer for point clouds, tracked objects and motion-related information.
 - **Experimental activity detection:** basic rules for exploring fall-like movement using height, velocity and position changes.
-- **Custom enclosures:** parametric CAD models, individual STEP/STL files and a proposed mounting bracket.
+- **Custom enclosures:** parametric source, STEP AP214 solids, STL print meshes and a proposed mounting bracket.
 
 The software already supports offline testing with synthetic data. **Live radar integration and actual activity-detection performance are not yet validated**, so this isn't an emergency monitoring device.
 
@@ -34,7 +34,7 @@ I designed separate enclosure concepts for the radar and Raspberry Pi. Both have
 
 The radar enclosure measures **80.73 × 90 × 25 mm**, with a **63 × 74 mm** antenna opening. The Pi enclosure measures **105 × 80 × 40 mm**. These dimensions are based on a combination of manufacturer references and my initial design choices.
 
-The [CAD folder](hardware/cad/) includes the original parametric source, individual STEP/STL parts and a combined concept assembly. There's also a [separate electronics-inclusive TI assembly](hardware/cad/TI_ELECTRONICS_ASSEMBLY.md) documented using the manufacturer's Rev C reference geometry.
+The [CAD file index](hardware/cad/CAD_DELIVERABLES.md) lists the parametric source, STEP AP214 models and STL print meshes. The [TI electronics assembly notes](hardware/cad/TI_ELECTRONICS_ASSEMBLY.md) document the separate assembly that uses the manufacturer's populated Rev C geometry.
 
 A few things I still need to fix or verify:
 

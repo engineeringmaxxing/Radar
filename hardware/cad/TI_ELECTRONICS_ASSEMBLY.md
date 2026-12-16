@@ -11,6 +11,7 @@ I wanted the radar enclosure model to include more than just a plain PCB outline
 | SHA-256 | `ceb84f8f75b90a1d173ccd15512137e0ea8389c8f88389bd939697c15bc4957a` |
 | Export recorded | 14 December 2026 |
 | Tools | CadQuery / Open Cascade 7.9 |
+| CAD format | STEP AP214 (`AUTOMOTIVE_DESIGN`), solid B-rep |
 
 The STEP header and product records indicate that the TI Rev C manufacturer model is included alongside the proposed radar base and open-aperture lid.
 
@@ -23,15 +24,14 @@ The STEP header and product records indicate that the TI Rev C manufacturer mode
 3. Install CadQuery and OCP in your Python environment.
 4. Run `python hardware/cad/build.py` from the repository root (or `python build.py` inside `hardware/cad/`).
 
-The script imports the TI geometry and places it into the enclosure using the translation described in the [CAD design notes](README.md). The manufacturer electronics model remains TI's work; the enclosure is a separate concept design.
+The script imports the TI geometry and places it into the enclosure using the translation in the [CadQuery source](build.py). The manufacturer electronics model remains TI's work; the enclosure is a separate concept design.
 
 ## How far has verification gone?
 
-I have a saved STEP export with the size and fingerprint listed above, and its STEP header and product entries were inspected. That's useful for checking the *file*, but it tells us very little about how well the physical parts will fit.
+The saved export matches the size and fingerprint above. It was opened in FreeCAD, where the populated board, base and lid were inspected in assembled and exploded views.
 
 The following still need checking:
 
-- Opening the full export in FreeCAD and checking that all solids import correctly.
 - Testing interference around standoffs, components, connectors and mounting hardware.
 - Checking real plug sizes, cable bend radii, antenna field of view and enclosure clearance.
 - Validating cooling, power connections and the physical board revision.
