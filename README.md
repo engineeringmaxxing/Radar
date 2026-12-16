@@ -37,10 +37,10 @@ The radar enclosure measures **80.73 × 90 × 25 mm**, with a **63 × 74 mm** an
 
 - **Assembly STEP files:** [Radar enclosure assembly](hardware/cad/assemblies/Radar_Enclosure_AP214.step), [Raspberry Pi 5 enclosure assembly](hardware/cad/assemblies/Raspberry_Pi_5_Enclosure_AP214.step), and [two-module concept assembly](hardware/cad/RadarStation_Two_Module_V02_Concept_Assembly.step).
 - **Electronics-inclusive radar assembly:** `Radar_Assembly_With_TI_RevC_Electronics.step` includes the populated TI Rev C board. The full file is **not currently hosted in this repository**; see the [assembly notes](hardware/cad/TI_ELECTRONICS_ASSEMBLY.md) for details.
-- **Source CAD:** [Parametric CadQuery source (`build.py`)](hardware/cad/build.py). This is the editable source used to produce the enclosure geometry. A native FreeCAD `.FCStd` project is **not currently included**.
+- **Native FreeCAD source:** [Radar enclosure (`.FCStd`)](hardware/cad/native/Radar_Enclosure_Native_Source.FCStd) and [Raspberry Pi 5 enclosure (`.FCStd`)](hardware/cad/native/Pi5_Enclosure_Native_Source.FCStd), built as editable Part-feature documents. [FreeCAD generation script](hardware/cad/native/generate_fcstd.py) and [original parametric CadQuery source](hardware/cad/build.py) are also available.
 - **Individual exports:** [STEP/STL file index](hardware/cad/CAD_DELIVERABLES.md), including enclosure bases, lids and bracket concepts.
 
-The assembly exports and parametric source are available for inspection, but the electronics-inclusive STEP and a native CAD project would still need to be added to satisfy a requirement for **both** files.
+The native FreeCAD documents are now available. The separate **populated-electronics STEP assembly still needs to be uploaded** before the requested pair of deliverables is complete. The FreeCAD source files have not been checked against physical hardware.
 
 A few things I still need to fix or verify:
 
