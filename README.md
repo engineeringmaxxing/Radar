@@ -27,6 +27,10 @@ The proposed connection is **radar USB/UART data to the Raspberry Pi 5**, with t
 ### Enclosure CAD
 
 I designed separate enclosure concepts for the radar and Raspberry Pi. Both have removable lids and mounting posts, while the radar housing has an open antenna aperture and the Pi lid includes ventilation slots.
+<img width="1550" height="2000" alt="Radar_Assembly_Exploded" src="https://github.com/user-attachments/assets/15743413-863b-4fda-83bc-0fd8535c78c2" />
+<img width="1800" height="1450" alt="Radar_Enclosure_Assembled" src="https://github.com/user-attachments/assets/c2a94037-0cdf-46a1-8263-7b1f01ce31da" />
+<img width="1800" height="1450" alt="Raspberry_Pi_5_Enclosure_Isometric" src="https://github.com/user-attachments/assets/b2276c48-bdbd-4932-9d5a-367b7bbf8fd0" />
+
 
 The radar enclosure measures **80.73 × 90 × 25 mm**, with a **63 × 74 mm** antenna opening. The Pi enclosure measures **105 × 80 × 40 mm**. These dimensions are based on a combination of manufacturer references and my initial design choices.
 
