@@ -6,7 +6,17 @@ I've exported the enclosure pieces individually so they're easier to inspect, mo
 
 ## CAD geometry
 
-I've kept the detailed geometry in downloadable STEP and STL formats, rather than using additional illustrations here. The README contains one preview rendered from the radar enclosure STL; the source files below are the reference for dimensions and inspection.
+The reference for dimensions and inspection is STEP AP214 (`AUTOMOTIVE_DESIGN`), with solid boundary representation (B-rep) geometry in millimetres. The STL files are print meshes for slicing. The repository README shows FreeCAD views of the electronics-inclusive radar assembly and the Pi enclosure reference.
+
+## Assembly downloads
+
+| Assembly | Contents |
+| --- | --- |
+| [Radar enclosure](assemblies/Radar_Enclosure_AP214.step) | Project radar base and seated open-aperture lid as individually named solids. |
+| [Raspberry Pi 5 enclosure](assemblies/Raspberry_Pi_5_Enclosure_AP214.step) | Project Pi base and seated vented lid as individually named solids. |
+| [Two-module concept](RadarStation_Two_Module_V02_Concept_Assembly.step) | Both enclosure models, a simplified Pi board footprint and an unmounted bracket. |
+
+The individual enclosure assemblies contain the mechanical parts. Both were reopened in FreeCAD and checked against the source solids for validity, face count, dimensions, surface area and volume. The [AI-generated reference folder](ai_generated_reference/) documents the separate closed and exploded educational examples and their provenance.
 
 ## Downloadable geometry in this repository
 
@@ -19,9 +29,19 @@ I've kept the detailed geometry in downloadable STEP and STL formats, rather tha
 | Mounting bracket concept | [STEP](step/Mount_Bracket_Concept.step) | [STL](stl/Mount_Bracket_Concept.stl) |
 | Pi board dimensional reference | [STEP](step/Pi5_Board_Reference_Only.step) | — |
 
-The [combined concept assembly](RadarStation_Two_Module_V02_Concept_Assembly.step) contains both enclosure models, a **simplified Pi board footprint** and the unmounted bracket. It does **not** include a fully populated Raspberry Pi.
-
 The [parametric source](build.py) is provided so dimensions and clearances can be adjusted without starting from scratch. The [mechanical check plan](../MECHANICAL_VERIFICATION.md) covers the remaining fit, power and mounting checks. The radar-to-Pi data and power connections are still provisional and need checking against TI's documentation.
+
+## Export and verification
+
+Export updated parts and assemblies as STEP AP214. Open each export in FreeCAD, confirm that the intended parts import as separate valid solids, and compare their dimensions against the source. Refresh the affected enclosure assembly when its base or lid changes.
+
+Run the format check from the repository root after staging new STEP files:
+
+```sh
+python hardware/cad/check_step.py
+```
+
+The check reads the STEP schema and B-rep entity types in each tracked CAD export. Run `python hardware/cad/check_step.py path/to/model.step` to check a local export before staging.
 
 ## What about the populated TI board?
 
