@@ -1,6 +1,6 @@
-#  Radar
+#  R4D4R
 
-Radar is a 60GHz radar station that investigates human movement through mmWave technology without relying on cameras or wearable devices. The idea is to utilise a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data and then processing it locally on a Raspberry Pi 5. A majority of the work will come from developing machine learning algorithms that can accurately detect everyday activities apart from moments that resemble a fall.
+R4D4R is a 60GHz radar station that investigates human movement through mmWave technology without relying on cameras or wearable devices. The idea is to utilise a Texas Instruments IWR6843ISK-ODS to collect 3D point-cloud and tracked-object data and then processing it locally on a Raspberry Pi 5. A majority of the work will come from developing machine learning algorithms that can accurately detect everyday activities apart from moments that resemble a fall.
 
 I started looking into this issue because camera-based monitoring can be pretty invasive: think places like aged care facilities. Now think about the peace of mind this would offer to people living there. My idea is that radar offers a different approach from existing technologies and the potential has been tested before, although I'm still figuring out how well it handles furniture, different mounting angles and movement close to the floor.
 
