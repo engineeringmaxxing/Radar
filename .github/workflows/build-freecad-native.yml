@@ -1,0 +1,49 @@
+name: Build native FreeCAD enclosure documents
+on:
+  push:
+    branches: [main]
+    paths:
+      - hardware/cad/native/generate_fcstd.py
+      - .github/workflows/build-freecad-native.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-native-cad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: micromamba-shell {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: freecad
+          create-args: >-
+            python=3.11
+            freecad
+          cache-environment: true
+      - name: Generate native parametric FreeCAD projects
+        run: |
+          python -c "import FreeCAD; import Part; print('FreeCAD imported:',FreeCAD.Version())"
+          python hardware/cad/native/generate_fcstd.py
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          p=list(Path('hardware/cad/native').glob('*.FCStd'))
+          assert len(p)==2, p
+          for x in p:
+              with zipfile.ZipFile(x) as z:
+                  assert 'Document.xml' in z.namelist()
+              print('VALID FCStd:',x,x.stat().st_size)
+          PY
+      - name: Commit native FreeCAD documents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/cad/native/*.FCStd
+          if ! git diff --cached --quiet; then
+            git commit -m "Add native FreeCAD enclosure source files"
+            git push origin HEAD:main
+          fi
