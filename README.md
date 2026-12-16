@@ -77,7 +77,7 @@ For actual recording, the baud rate, firmware and configuration need to match th
 
 ## Bill of Materials
 
-This is the proposed **US$500 prototype budget**, not a claim that every item has already been purchased. The full [BOM.csv](BOM.csv) includes the supplier links and funding details.
+This is the proposed **US$495 prototype budget**, not a claim that every item has already been purchased. The full [BOM.csv](BOM.csv) includes the supplier links and funding details.
 
 | Component | Cost (USD) |
 | --- | ---: |
@@ -86,9 +86,9 @@ This is the proposed **US$500 prototype budget**, not a claim that every item ha
 | Raspberry Pi 5 active cooler | $6.00 |
 | Official 27 W USB-C power supply | $14.20 |
 | Kingston 64 GB microSD card | $16.20 |
-| Shipping, taxes and contingency (provisional) | $36.80 |
+| Shipping, taxes and contingency (provisional) | $31.80 |
 | 3D-printed enclosures (existing resources) | $0.00 |
-| **Total** | **$500.00** |
+| **Total** | **$495.00** |
 
 The shipping allowance is provisional and will need to be reconciled with actual costs. I'll also need to confirm the data cables and power requirements before assembly.
 
@@ -104,7 +104,7 @@ The radar reference models and device documentation are from [Texas Instruments]
 
 ### AI USAGE
 
-AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. 
+AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. I am responsible for the idea, creative direction, and product development ENTIRELY. 
 
 
 TI reference geometry remains TI's work.
