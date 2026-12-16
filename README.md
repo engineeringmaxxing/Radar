@@ -104,9 +104,9 @@ I'll document progress, issues and actual test results in the [engineering journ
 
 The radar reference models and device documentation are from [Texas Instruments](https://www.ti.com/tool/IWR6843ISK-ODS), and Raspberry Pi dimensions and setup guidance come from [Raspberry Pi](https://www.raspberrypi.com/documentation/).
 
-### AI assistance and attribution
+### AI USAGE
 
-AI assistance was used in parts of the CAD reference modelling, Python implementation, technical writing, and research or troubleshooting. Some STEP enclosure references were generated programmatically with AI assistance and should not be mistaken for independently designed or physically verified hardware. This section is the central place for the project owner to maintain a more detailed account of contributions and attribution. TI reference geometry remains TI's work.
+AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. TI reference geometry remains TI's work.
 
 
 The project is exploratory research, **not a medically validated fall detector**. Any experiments with people should be consented and carried out safely, and the output should never be relied on for emergency assistance.
