@@ -26,7 +26,6 @@ jobs:
           cache-environment: true
       - name: Generate native parametric FreeCAD projects
         run: |
-          python -c "import FreeCAD; import Part; print('FreeCAD imported:',FreeCAD.Version())"
           python hardware/cad/native/generate_fcstd.py
           python - <<'PY'
           import zipfile
