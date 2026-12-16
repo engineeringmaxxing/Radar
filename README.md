@@ -77,7 +77,7 @@ For actual recording, the baud rate, firmware and configuration need to match th
 
 ## Bill of Materials
 
-This is the proposed **US$500 Hack Club Fabricate budget**, not a claim that every item has already been purchased. The full [BOM.csv](BOM.csv) includes the supplier links and funding details.
+This is the proposed **US$500 prototype budget**, not a claim that every item has already been purchased. The full [BOM.csv](BOM.csv) includes the supplier links and funding details.
 
 | Component | Cost (USD) |
 | --- | ---: |
@@ -102,9 +102,11 @@ I'll document progress, issues and actual test results in the [engineering journ
 
 ## Credits and References
 
-This is a project for [Hack Club Fabricate](https://fabricate.hackclub.com/). The radar reference models and device documentation are from [Texas Instruments](https://www.ti.com/tool/IWR6843ISK-ODS), and Raspberry Pi dimensions and setup guidance come from [Raspberry Pi](https://www.raspberrypi.com/documentation/).
+The radar reference models and device documentation are from [Texas Instruments](https://www.ti.com/tool/IWR6843ISK-ODS), and Raspberry Pi dimensions and setup guidance come from [Raspberry Pi](https://www.raspberrypi.com/documentation/).
 
-DISCLAIMER: AI was utilised in helping me interpret and understand Texas Instrument documentation whilst guiding me through the basic properties of mmWave Radar technology, as well as guiding me in the right direction when it came to developing code for this system. AI was not used as the main contributor to this project: I retain the vision, creative development, and production of all the ideas presented here and have poured hours of my life into producing the final renditions for it all.
+### AI assistance and attribution
+
+AI assistance was used in parts of the CAD reference modelling, Python implementation, technical writing, and research or troubleshooting. Some STEP enclosure references were generated programmatically with AI assistance and should not be mistaken for independently designed or physically verified hardware. This section is the central place for the project owner to maintain a more detailed account of contributions and attribution. TI reference geometry remains TI's work.
 
 
 The project is exploratory research, **not a medically validated fall detector**. Any experiments with people should be consented and carried out safely, and the output should never be relied on for emergency assistance.

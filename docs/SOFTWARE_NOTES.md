@@ -87,4 +87,4 @@ These thresholds are illustrative. A future classifier could use the same featur
 4. Collect consented and safely controlled recordings of ordinary activities and fall-like transitions.
 5. Evaluate missed events, false alarms, latency and tracking gaps with recordings separated appropriately between training and evaluation.
 
-Implementation and tests involved AI assistance. TI firmware, configurations and Visualizer files are distributed separately under TI's terms. This remains an experimental sensing project, not a clinical or emergency alert system.
+TI firmware, configurations and Visualizer files are distributed separately under TI's terms. This remains an experimental sensing project, not a clinical or emergency alert system.

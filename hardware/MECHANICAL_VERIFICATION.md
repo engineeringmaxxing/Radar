@@ -53,8 +53,8 @@ The intended data connection is USB/UART between the TI radar board and Raspberr
 
 ## Keeping the evidence straight
 
-For Hack Club Fabricate, I want the repository to show what has actually been produced without turning plans into supposed results. The STEP/STL exports and rendered previews are real CAD deliverables, but they **don't prove a printed or assembled device**. Similarly, offline software tests and synthetic motion examples don't establish how a physical radar performs.
+The repository should distinguish produced geometry from actual experimental results. The STEP/STL exports and rendered previews are real CAD deliverables, but they **don't prove a printed or assembled device**. Similarly, offline software tests and synthetic motion examples don't establish how a physical radar performs.
 
-The design and documentation involved AI assistance. Actual prints, dimensions measured, issues found, tests performed and improvements made should be recorded separately in [the project journal](../JOURNAL.md).
+Actual prints, dimensions measured, issues found, tests performed and improvements made should be recorded separately in [the project journal](../JOURNAL.md).
 
 If the CAD needs rebuilding, [`cad/build.py`](cad/build.py) contains the parametric source. Regenerating the populated TI radar assembly additionally requires the manufacturer STEP to be supplied separately and the board revision to be confirmed.

@@ -16,7 +16,7 @@ The reference for dimensions and inspection is STEP AP214 (`AUTOMOTIVE_DESIGN`),
 | [Raspberry Pi 5 enclosure](assemblies/Raspberry_Pi_5_Enclosure_AP214.step) | Project Pi base and seated vented lid as individually named solids. |
 | [Two-module concept](RadarStation_Two_Module_V02_Concept_Assembly.step) | Both enclosure models, a simplified Pi board footprint and an unmounted bracket. |
 
-The individual enclosure assemblies contain the mechanical parts. Both were reopened in FreeCAD and checked against the source solids for validity, face count, dimensions, surface area and volume. The [AI-generated reference folder](ai_generated_reference/) documents the separate closed and exploded educational examples and their provenance.
+The individual enclosure assemblies contain the mechanical parts. Both were reopened in FreeCAD and checked against the source solids for validity, face count, dimensions, surface area and volume. The [reference assembly files](step/reference/) contain separate closed and exploded examples for CAD inspection. Their contribution history is summarised in the [main README](../../README.md).
 
 ## Downloadable geometry in this repository
 
@@ -57,4 +57,4 @@ The next job is to open the models in a CAD viewer and check the PCB positions, 
 
 I still need to work through antenna clearance, thermal behaviour, radar power and mounting loads. In particular, the current bracket is just a **separate concept**, not a tested attachment for overhead installation.
 
-Some of the models and documentation were developed with AI assistance. I'll keep any actual measurements, failed prints, design changes and physical testing separate in the engineering journal.
+Actual measurements, failed prints, design changes and physical testing should be recorded separately in the engineering journal.
