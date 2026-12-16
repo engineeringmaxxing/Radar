@@ -6,7 +6,7 @@ from math import dist, isfinite
 from radar.packets import Vector3
 from radar.replay import Sample
 
-TrackKey = tuple[int, int]  # Subframe number, track ID.
+TrackKey = tuple[int, int] 
 
 
 @dataclass(frozen=True, slots=True)
