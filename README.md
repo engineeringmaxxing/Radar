@@ -104,7 +104,9 @@ The radar reference models and device documentation are from [Texas Instruments]
 
 ### AI USAGE
 
-AI assistance was used in parts of researching about radar technologies and attaining a greater understanding of python libraries and associated documentation. I am responsible for the idea, creative direction, and product development ENTIRELY. 
+I developed the project idea and set its direction. I used AI to research radar technologies, understand Python libraries and help with code, tests, CAD and documentation.
+
+The [reference enclosure models and assemblies](hardware/cad/step/reference/) were AI-generated for design review. The populated radar board uses Texas Instruments’ Rev C geometry.
 
 
 TI reference geometry remains TI's work.
