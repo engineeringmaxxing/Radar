@@ -53,7 +53,7 @@ The next step is bringing everything onto the actual Pi and comparing the decode
 
 ### Running it
 
-You'll need Python **3.11 or newer**. On Windows, open PowerShell in the repository root:
+You'll need Python 3.11 or newer. On Windows, open PowerShell in the repository root:
 
 ```powershell
 py -3 -m venv .venv
@@ -64,7 +64,7 @@ python -m radar.cli replay --synthetic
 python -m radar.cli view --synthetic
 ```
 
-The viewer uses Matplotlib, so it needs a display unless you configure a headless backend and save an image. A recorded stream can also be replayed using `python -m radar.cli replay recordings/run01`.
+The viewer uses MatPlotLivb, so it needs a display unless you configure a headless backend and save an image. A recorded stream can also be replayed using `python -m radar.cli replay recordings/run01`.
 
 To discover the serial ports on a connected machine:
 
