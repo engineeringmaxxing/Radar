@@ -26,10 +26,18 @@ I designed separate enclosure concepts for the radar and Raspberry Pi. Both have
   <br>
   <em>Figure 1. Exploded view of the radar enclosure (TI IWR6843ISK-ODS and housing).</em>
 </p>
-<img width="1550" height="2000" alt="Radar_Assembly_Exploded" src="https://github.com/user-attachments/assets/15743413-863b-4fda-83bc-0fd8535c78c2" />
 
-<img width="1800" height="1450" alt="Radar_Enclosure_Assembled" src="https://github.com/user-attachments/assets/c2a94037-0cdf-46a1-8263-7b1f01ce31da" />
-<img width="1800" height="1450" alt="Raspberry_Pi_5_Enclosure_Isometric" src="https://github.com/user-attachments/assets/b2276c48-bdbd-4932-9d5a-367b7bbf8fd0" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/15743413-863b-4fda-83bc-0fd8535c78c2" width="600" />
+  <br>
+  <em>Figure 2. Assembled radar enclosure.</em>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b2276c48-bdbd-4932-9d5a-367b7bbf8fd0" width="600" />
+  <br>
+  <em>Figure 3. Raspberry Pi 5 Enclosure.</em>
+</p>
 
 
 The radar enclosure measures 80.73 × 90 × 25 mm, with a 63 × 74 mm antenna opening. The Pi enclosure measures 105 × 80 × 40 mm. 
