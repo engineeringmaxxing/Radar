@@ -6,11 +6,11 @@ I started looking into this issue because camera-based monitoring can be pretty 
 
 ## Features
 
-- **60 GHz mmWave sensing:** TI IWR6843ISK-ODS development board with 3D point-cloud and people-tracking capabilities.
-- **Local processing:** Raspberry Pi 5 (8 GB) planned for data capture, visualisation and activity experiments.
-- **Radar data tools:** Python code for UART acquisition, decoding, recording and offline replay.
-- **Visualisation:** a 3D viewer for point clouds, tracked objects and motion-related information.
-- **Experimental activity detection:** basic rules for exploring fall-like movement using height, velocity and position changes.
+- 60 GHz mmWave sensing: TI IWR6843ISK-ODS development board with 3D point-cloud and people-tracking capabilities.
+- Local processing: Raspberry Pi 5 (8 GB) planned for data capture, visualisation and activity experiments.
+- Radar data tools: Python code for UART acquisition, decoding, recording and offline replay.
+- Visualisation: a 3D viewer for point clouds, tracked objects and motion-related information.
+- Experimental activity detection: basic rules for exploring fall-like movement using height, velocity and position changes.
 
 The software already supports offline testing with synthetic data. **Live radar integration and actual activity-detection performance are not yet validated**, so this isn't an emergency monitoring device.
 
@@ -26,7 +26,7 @@ I designed separate enclosure concepts for the radar and Raspberry Pi. Both have
 <img width="1800" height="1450" alt="Raspberry_Pi_5_Enclosure_Isometric" src="https://github.com/user-attachments/assets/b2276c48-bdbd-4932-9d5a-367b7bbf8fd0" />
 
 
-The radar enclosure measures **80.73 × 90 × 25 mm**, with a **63 × 74 mm** antenna opening. The Pi enclosure measures **105 × 80 × 40 mm**. These dimensions are based on a combination of manufacturer references and my initial design choices.
+The radar enclosure measures 80.73 × 90 × 25 mm, with a 63 × 74 mm antenna opening. The Pi enclosure measures 105 × 80 × 40 mm. 
 
 #### CAD files
 
