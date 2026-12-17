@@ -12,7 +12,6 @@ I started looking into this issue because camera-based monitoring can be pretty 
 - Visualisation: a 3D viewer for point clouds, tracked objects and motion-related information.
 - Experimental activity detection: basic rules for exploring fall-like movement using height, velocity and position changes.
 
-The software already supports offline testing with synthetic data. **Live radar integration and actual activity-detection performance are not yet validated**, so this isn't an emergency monitoring device.
 
 ## Hardware Design
 
