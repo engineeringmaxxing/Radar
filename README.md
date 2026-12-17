@@ -20,7 +20,9 @@ The station uses a TI radar board for sensing and a Raspberry Pi for processing.
 ### Enclosure CAD
 
 I designed separate enclosure concepts for the radar and Raspberry Pi. Both have removable lids and mounting posts, while the radar housing has an open antenna aperture and the Pi lid includes ventilation slots.
-<img width="1550" height="2000" alt="Radar_Assembly_Exploded" src="https://github.com/user-attachments/assets/15743413-863b-4fda-83bc-0fd8535c78c2" />
+
+![Exploded view of the TI IWR6843ISK-ODS chip inside its' CAD housing] <img width="1550" height="2000" alt="Radar_Assembly_Exploded" src="https://github.com/user-attachments/assets/15743413-863b-4fda-83bc-0fd8535c78c2" />
+
 <img width="1800" height="1450" alt="Radar_Enclosure_Assembled" src="https://github.com/user-attachments/assets/c2a94037-0cdf-46a1-8263-7b1f01ce31da" />
 <img width="1800" height="1450" alt="Raspberry_Pi_5_Enclosure_Isometric" src="https://github.com/user-attachments/assets/b2276c48-bdbd-4932-9d5a-367b7bbf8fd0" />
 
