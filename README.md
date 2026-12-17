@@ -106,8 +106,6 @@ The radar reference models and device documentation are from [Texas Instruments]
 
 I developed the project idea and set its direction. I used AI to research radar technologies, understand Python libraries and help with code, tests, CAD and documentation.
 
-The [reference enclosure models and assemblies](hardware/cad/step/reference/) were AI-generated for design review. The populated radar board uses Texas Instruments’ Rev C geometry.
-
 
 TI reference geometry remains TI's work.
 The project is exploratory research, **not a medically validated fall detector**. Any experiments with people should be consented and carried out safely, and the output should never be relied on for emergency assistance.
