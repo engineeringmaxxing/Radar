@@ -97,13 +97,10 @@ This is the proposed **US$495 prototype budget**, not a claim that every item ha
 | 3D-printed enclosures (existing resources) | $0.00 |
 | **Total** | **$495.00** |
 
-The shipping allowance is provisional and will need to be reconciled with actual costs. I'll also need to confirm the data cables and power requirements before assembly.
-
+The shipping allowance is provisional BTW.
 ## What's Next?
 
-The remaining work is mainly about moving from CAD and offline software into a real physical experiment. I want to inspect the STEP geometry properly, print test enclosures, check the electronics fit, and then start collecting actual sensor data.
-
-Once the hardware is working, I'll compare mounting positions and record everyday activities alongside safely controlled fall-like movements. The important measurements will be missed events, false alarms, tracking dropouts and response time — not just whether a synthetic demonstration triggers.
+The remaining work is mainly about moving from CAD and offline software into a real physical experiment. Once the hardware is working, I'll compare mounting positions and record everyday activities alongside safely controlled fall-like movements. The important measurements will be missed events, false alarms, tracking dropouts and response time — not just whether a synthetic demonstration triggers.
 
 ## Credits and References
 
@@ -111,7 +108,7 @@ The radar reference models and device documentation are from [Texas Instruments]
 
 ### AI USAGE
 
-I developed the project idea and set its direction. I used AI to research radar technologies, understand Python libraries and help with code, tests, CAD and documentation.
+I developed the project idea and set its direction. I used AI to research radar technologies, understand Python libraries and help with code/tests.
 
 
 TI reference geometry remains TI's work.
