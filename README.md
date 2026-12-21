@@ -50,13 +50,6 @@ I've also added editable FreeCAD files for the [radar enclosure](hardware/cad/na
 
 There's one file I still need to add here: `Radar_Assembly_With_TI_RevC_Electronics.step`, which includes the populated TI board. I've recorded the details in the [assembly notes](hardware/cad/TI_ELECTRONICS_ASSEMBLY.md), but the full file isn't hosted in the repo yet. The models still need a proper fit check against the physical hardware.
 
-A few things I still need to fix or verify:
-
-- The USB/connector cutouts and actual cable clearances.
-- The Pi active cooler's space and airflow.
-- Fastener fit, printing tolerances and board standoff clearances.
-- Radar antenna visibility and the effect of nearby enclosure material.
-- A proper bracket-to-enclosure connection. **The current bracket is only a concept and shouldn't be mounted overhead.**
 
 For the available files and outstanding checks, see [CAD exports](hardware/cad/CAD_DELIVERABLES.md) and the [mechanical verification plan](hardware/MECHANICAL_VERIFICATION.md).
 
